@@ -17,3 +17,4 @@ state/
 # Editor/OS noise
 .DS_Store
 *.swp
+PLAN.md
