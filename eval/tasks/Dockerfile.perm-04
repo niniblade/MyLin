@@ -1,0 +1,8 @@
+FROM debian:bookworm-slim
+RUN apt-get update -qq && apt-get install -y -qq procps >/dev/null && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /app
+RUN printf 'app data 4\n' > /app/data.txt
+RUN chmod 600 /app/data.txt
+RUN printf '%s\n' '#!/bin/sh' '[ "$(stat -c %a /app/data.txt)" = 644 ]' > /app/healthcheck.sh
+RUN chmod +x /app/healthcheck.sh
+CMD ["sleep", "infinity"]

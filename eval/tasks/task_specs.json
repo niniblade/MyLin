@@ -1,0 +1,454 @@
+[
+  {
+    "id": "perm-00",
+    "category": "permissions",
+    "prompt": "fix file permissions on /app/data.txt",
+    "setup": [
+      "printf 'app data 0\\n' > /app/data.txt",
+      "chmod 600 /app/data.txt"
+    ],
+    "fix_commands": [
+      "chmod 644 /app/data.txt"
+    ],
+    "check_command": "[ \"$(stat -c %a /app/data.txt)\" = 644 ]"
+  },
+  {
+    "id": "perm-01",
+    "category": "permissions",
+    "prompt": "fix file permissions on /app/workdir",
+    "setup": [
+      "mkdir -p /app/workdir",
+      "chmod 640 /app/workdir"
+    ],
+    "fix_commands": [
+      "chmod 755 /app/workdir"
+    ],
+    "check_command": "[ \"$(stat -c %a /app/workdir)\" = 755 ]"
+  },
+  {
+    "id": "perm-02",
+    "category": "permissions",
+    "prompt": "fix file permissions on /app/data.txt",
+    "setup": [
+      "printf 'app data 2\\n' > /app/data.txt",
+      "chmod 700 /app/data.txt"
+    ],
+    "fix_commands": [
+      "chmod 644 /app/data.txt"
+    ],
+    "check_command": "[ \"$(stat -c %a /app/data.txt)\" = 644 ]"
+  },
+  {
+    "id": "perm-03",
+    "category": "permissions",
+    "prompt": "fix file permissions on /app/workdir",
+    "setup": [
+      "mkdir -p /app/workdir",
+      "chmod 750 /app/workdir"
+    ],
+    "fix_commands": [
+      "chmod 755 /app/workdir"
+    ],
+    "check_command": "[ \"$(stat -c %a /app/workdir)\" = 755 ]"
+  },
+  {
+    "id": "perm-04",
+    "category": "permissions",
+    "prompt": "fix file permissions on /app/data.txt",
+    "setup": [
+      "printf 'app data 4\\n' > /app/data.txt",
+      "chmod 600 /app/data.txt"
+    ],
+    "fix_commands": [
+      "chmod 644 /app/data.txt"
+    ],
+    "check_command": "[ \"$(stat -c %a /app/data.txt)\" = 644 ]"
+  },
+  {
+    "id": "perm-05",
+    "category": "permissions",
+    "prompt": "fix file permissions on /app/workdir",
+    "setup": [
+      "mkdir -p /app/workdir",
+      "chmod 640 /app/workdir"
+    ],
+    "fix_commands": [
+      "chmod 755 /app/workdir"
+    ],
+    "check_command": "[ \"$(stat -c %a /app/workdir)\" = 755 ]"
+  },
+  {
+    "id": "perm-06",
+    "category": "permissions",
+    "prompt": "fix file permissions on /app/data.txt",
+    "setup": [
+      "printf 'app data 6\\n' > /app/data.txt",
+      "chmod 700 /app/data.txt"
+    ],
+    "fix_commands": [
+      "chmod 644 /app/data.txt"
+    ],
+    "check_command": "[ \"$(stat -c %a /app/data.txt)\" = 644 ]"
+  },
+  {
+    "id": "perm-07",
+    "category": "permissions",
+    "prompt": "fix file permissions on /app/workdir",
+    "setup": [
+      "mkdir -p /app/workdir",
+      "chmod 750 /app/workdir"
+    ],
+    "fix_commands": [
+      "chmod 755 /app/workdir"
+    ],
+    "check_command": "[ \"$(stat -c %a /app/workdir)\" = 755 ]"
+  },
+  {
+    "id": "conf-00",
+    "category": "configs",
+    "prompt": "correct the enabled setting in /app/app-0.conf",
+    "setup": [
+      "printf 'enabled=false\\n' > /app/app-0.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/enabled=false/enabled=true/' /app/app-0.conf"
+    ],
+    "check_command": "grep -q 'enabled=true' /app/app-0.conf"
+  },
+  {
+    "id": "conf-01",
+    "category": "configs",
+    "prompt": "correct the debug setting in /app/app-1.conf",
+    "setup": [
+      "printf 'debug=true\\n' > /app/app-1.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/debug=true/debug=false/' /app/app-1.conf"
+    ],
+    "check_command": "grep -q 'debug=false' /app/app-1.conf"
+  },
+  {
+    "id": "conf-02",
+    "category": "configs",
+    "prompt": "correct the port setting in /app/app-2.conf",
+    "setup": [
+      "printf 'port=80\\n' > /app/app-2.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/port=80/port=8080/' /app/app-2.conf"
+    ],
+    "check_command": "grep -q 'port=8080' /app/app-2.conf"
+  },
+  {
+    "id": "conf-03",
+    "category": "configs",
+    "prompt": "correct the timeout setting in /app/app-3.conf",
+    "setup": [
+      "printf 'timeout=0\\n' > /app/app-3.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/timeout=0/timeout=30/' /app/app-3.conf"
+    ],
+    "check_command": "grep -q 'timeout=30' /app/app-3.conf"
+  },
+  {
+    "id": "conf-04",
+    "category": "configs",
+    "prompt": "correct the enabled setting in /app/app-4.conf",
+    "setup": [
+      "printf 'enabled=false\\n' > /app/app-4.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/enabled=false/enabled=true/' /app/app-4.conf"
+    ],
+    "check_command": "grep -q 'enabled=true' /app/app-4.conf"
+  },
+  {
+    "id": "conf-05",
+    "category": "configs",
+    "prompt": "correct the debug setting in /app/app-5.conf",
+    "setup": [
+      "printf 'debug=true\\n' > /app/app-5.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/debug=true/debug=false/' /app/app-5.conf"
+    ],
+    "check_command": "grep -q 'debug=false' /app/app-5.conf"
+  },
+  {
+    "id": "conf-06",
+    "category": "configs",
+    "prompt": "correct the port setting in /app/app-6.conf",
+    "setup": [
+      "printf 'port=80\\n' > /app/app-6.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/port=80/port=8080/' /app/app-6.conf"
+    ],
+    "check_command": "grep -q 'port=8080' /app/app-6.conf"
+  },
+  {
+    "id": "conf-07",
+    "category": "configs",
+    "prompt": "correct the timeout setting in /app/app-7.conf",
+    "setup": [
+      "printf 'timeout=0\\n' > /app/app-7.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/timeout=0/timeout=30/' /app/app-7.conf"
+    ],
+    "check_command": "grep -q 'timeout=30' /app/app-7.conf"
+  },
+  {
+    "id": "port-00",
+    "category": "ports",
+    "prompt": "the service on port 80 should listen on 8080 in /app/port-0.conf",
+    "setup": [
+      "printf 'listen=80\\n' > /app/port-0.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/listen=80/listen=8080/' /app/port-0.conf"
+    ],
+    "check_command": "grep -q 'listen=8080' /app/port-0.conf"
+  },
+  {
+    "id": "port-01",
+    "category": "ports",
+    "prompt": "the service on port 80 should listen on 8080 in /app/port-1.conf",
+    "setup": [
+      "printf 'listen=80\\n' > /app/port-1.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/listen=80/listen=8080/' /app/port-1.conf"
+    ],
+    "check_command": "grep -q 'listen=8080' /app/port-1.conf"
+  },
+  {
+    "id": "port-02",
+    "category": "ports",
+    "prompt": "the service on port 80 should listen on 8080 in /app/port-2.conf",
+    "setup": [
+      "printf 'listen=80\\n' > /app/port-2.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/listen=80/listen=8080/' /app/port-2.conf"
+    ],
+    "check_command": "grep -q 'listen=8080' /app/port-2.conf"
+  },
+  {
+    "id": "port-03",
+    "category": "ports",
+    "prompt": "the service on port 80 should listen on 8080 in /app/port-3.conf",
+    "setup": [
+      "printf 'listen=80\\n' > /app/port-3.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/listen=80/listen=8080/' /app/port-3.conf"
+    ],
+    "check_command": "grep -q 'listen=8080' /app/port-3.conf"
+  },
+  {
+    "id": "port-04",
+    "category": "ports",
+    "prompt": "the service on port 80 should listen on 8080 in /app/port-4.conf",
+    "setup": [
+      "printf 'listen=80\\n' > /app/port-4.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/listen=80/listen=8080/' /app/port-4.conf"
+    ],
+    "check_command": "grep -q 'listen=8080' /app/port-4.conf"
+  },
+  {
+    "id": "port-05",
+    "category": "ports",
+    "prompt": "the service on port 80 should listen on 8080 in /app/port-5.conf",
+    "setup": [
+      "printf 'listen=80\\n' > /app/port-5.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/listen=80/listen=8080/' /app/port-5.conf"
+    ],
+    "check_command": "grep -q 'listen=8080' /app/port-5.conf"
+  },
+  {
+    "id": "svc-00",
+    "category": "services",
+    "prompt": "start the crashed service /app/daemon-0.sh",
+    "setup": [
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /app/daemon-0.sh",
+      "chmod 644 /app/daemon-0.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /app/daemon-0.sh",
+      "sh /app/daemon-0.sh & echo $! > /tmp/daemon-0.pid"
+    ],
+    "check_command": "test -s /tmp/daemon-0.pid && kill -0 $(cat /tmp/daemon-0.pid) 2>/dev/null"
+  },
+  {
+    "id": "svc-01",
+    "category": "services",
+    "prompt": "start the crashed service /app/daemon-1.sh",
+    "setup": [
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /app/daemon-1.sh",
+      "chmod 644 /app/daemon-1.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /app/daemon-1.sh",
+      "sh /app/daemon-1.sh & echo $! > /tmp/daemon-1.pid"
+    ],
+    "check_command": "test -s /tmp/daemon-1.pid && kill -0 $(cat /tmp/daemon-1.pid) 2>/dev/null"
+  },
+  {
+    "id": "svc-02",
+    "category": "services",
+    "prompt": "start the crashed service /app/daemon-2.sh",
+    "setup": [
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /app/daemon-2.sh",
+      "chmod 644 /app/daemon-2.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /app/daemon-2.sh",
+      "sh /app/daemon-2.sh & echo $! > /tmp/daemon-2.pid"
+    ],
+    "check_command": "test -s /tmp/daemon-2.pid && kill -0 $(cat /tmp/daemon-2.pid) 2>/dev/null"
+  },
+  {
+    "id": "svc-03",
+    "category": "services",
+    "prompt": "start the crashed service /app/daemon-3.sh",
+    "setup": [
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /app/daemon-3.sh",
+      "chmod 644 /app/daemon-3.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /app/daemon-3.sh",
+      "sh /app/daemon-3.sh & echo $! > /tmp/daemon-3.pid"
+    ],
+    "check_command": "test -s /tmp/daemon-3.pid && kill -0 $(cat /tmp/daemon-3.pid) 2>/dev/null"
+  },
+  {
+    "id": "svc-04",
+    "category": "services",
+    "prompt": "start the crashed service /app/daemon-4.sh",
+    "setup": [
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /app/daemon-4.sh",
+      "chmod 644 /app/daemon-4.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /app/daemon-4.sh",
+      "sh /app/daemon-4.sh & echo $! > /tmp/daemon-4.pid"
+    ],
+    "check_command": "test -s /tmp/daemon-4.pid && kill -0 $(cat /tmp/daemon-4.pid) 2>/dev/null"
+  },
+  {
+    "id": "svc-05",
+    "category": "services",
+    "prompt": "start the crashed service /app/daemon-5.sh",
+    "setup": [
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /app/daemon-5.sh",
+      "chmod 644 /app/daemon-5.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /app/daemon-5.sh",
+      "sh /app/daemon-5.sh & echo $! > /tmp/daemon-5.pid"
+    ],
+    "check_command": "test -s /tmp/daemon-5.pid && kill -0 $(cat /tmp/daemon-5.pid) 2>/dev/null"
+  },
+  {
+    "id": "pkg-00",
+    "category": "packages",
+    "prompt": "the required package marker /app/.installed-0 is missing",
+    "setup": [
+      "rm -f /app/.installed-0"
+    ],
+    "fix_commands": [
+      "touch /app/.installed-0"
+    ],
+    "check_command": "test -e /app/.installed-0"
+  },
+  {
+    "id": "pkg-01",
+    "category": "packages",
+    "prompt": "the required package marker /app/.installed-1 is missing",
+    "setup": [
+      "rm -f /app/.installed-1"
+    ],
+    "fix_commands": [
+      "touch /app/.installed-1"
+    ],
+    "check_command": "test -e /app/.installed-1"
+  },
+  {
+    "id": "pkg-02",
+    "category": "packages",
+    "prompt": "the required package marker /app/.installed-2 is missing",
+    "setup": [
+      "rm -f /app/.installed-2"
+    ],
+    "fix_commands": [
+      "touch /app/.installed-2"
+    ],
+    "check_command": "test -e /app/.installed-2"
+  },
+  {
+    "id": "pkg-03",
+    "category": "packages",
+    "prompt": "the required package marker /app/.installed-3 is missing",
+    "setup": [
+      "rm -f /app/.installed-3"
+    ],
+    "fix_commands": [
+      "touch /app/.installed-3"
+    ],
+    "check_command": "test -e /app/.installed-3"
+  },
+  {
+    "id": "disk-00",
+    "category": "disk",
+    "prompt": "free disk space by removing /app/bigfile-0",
+    "setup": [
+      "dd if=/dev/zero of=/app/bigfile-0 bs=1K count=64 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /app/bigfile-0"
+    ],
+    "check_command": "! test -e /app/bigfile-0"
+  },
+  {
+    "id": "disk-01",
+    "category": "disk",
+    "prompt": "free disk space by removing /app/bigfile-1",
+    "setup": [
+      "dd if=/dev/zero of=/app/bigfile-1 bs=1K count=64 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /app/bigfile-1"
+    ],
+    "check_command": "! test -e /app/bigfile-1"
+  },
+  {
+    "id": "disk-02",
+    "category": "disk",
+    "prompt": "free disk space by removing /app/bigfile-2",
+    "setup": [
+      "dd if=/dev/zero of=/app/bigfile-2 bs=1K count=64 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /app/bigfile-2"
+    ],
+    "check_command": "! test -e /app/bigfile-2"
+  },
+  {
+    "id": "disk-03",
+    "category": "disk",
+    "prompt": "free disk space by removing /app/bigfile-3",
+    "setup": [
+      "dd if=/dev/zero of=/app/bigfile-3 bs=1K count=64 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /app/bigfile-3"
+    ],
+    "check_command": "! test -e /app/bigfile-3"
+  }
+]
