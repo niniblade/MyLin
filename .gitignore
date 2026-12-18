@@ -1,0 +1,19 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# Local runtime state (snapshots, audit DB, logs)
+.local/
+state/
+*.db
+*.db-wal
+*.db-shm
+
+# Editor/OS noise
+.DS_Store
+*.swp
