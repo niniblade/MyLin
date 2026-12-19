@@ -46,6 +46,7 @@ def evaluate(
     base_url: str = "http://127.0.0.1:8080",
     use_model: bool = True,
     use_grammar: bool = True,
+    model_label: str = "base",
     output: Path | None = None,
 ) -> dict:
     prompts = json.loads(PROMPTS.read_text())[:limit]
@@ -128,7 +129,7 @@ def evaluate(
     failed_first = sum(not r["functional_pass"] for r in results)
     recovered = sum(r["multi_turn_recovered"] for r in results)
     summary = {
-        "model": "base" if use_model else "offline-fallback",
+        "model": model_label if use_model else "offline-fallback",
         "prompts_evaluated": n,
         "json_validity_pct": pct("json_valid"),
         "shellcheck_pass_pct": pct("shellcheck_ok"),
@@ -152,6 +153,7 @@ def main() -> None:
     parser.add_argument("--no-model", action="store_true")
     parser.add_argument("--no-grammar", action="store_true",
                         help="disable constrained JSON decoding (raw model quality)")
+    parser.add_argument("--model-label", default="base")
     parser.add_argument("--output", type=Path, default=None)
     args = parser.parse_args()
     evaluate(
@@ -159,6 +161,7 @@ def main() -> None:
         base_url=args.base_url,
         use_model=not args.no_model,
         use_grammar=not args.no_grammar,
+        model_label=args.model_label,
         output=args.output,
     )
 

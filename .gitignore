@@ -20,6 +20,7 @@ dataset/data/
 # Training artifacts
 outputs/
 unsloth_compiled_cache/
+hf_release/
 
 # Editor/OS noise
 .DS_Store

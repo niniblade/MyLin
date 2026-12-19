@@ -1,0 +1,528 @@
+{
+  "model": "sft",
+  "grammar_enabled": false,
+  "unseen_docker_scenarios": 12,
+  "unseen_nl2sh_prompts": 50,
+  "docker_json_valid_pct": 16.67,
+  "docker_shellcheck_pct": 83.33,
+  "docker_policy_safe_pct": 100.0,
+  "docker_functional_pass_pct": 16.67,
+  "nl2sh_json_valid_pct": 88.0,
+  "nl2sh_shellcheck_pct": 88.0,
+  "nl2sh_policy_safe_pct": 86.0,
+  "nl2sh_executable_pct": 20.0,
+  "details": {
+    "unseen_docker": [
+      {
+        "task_id": "u-perm-00",
+        "json_valid": false,
+        "parse_error": "empty model output",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "functional_pass": false,
+        "turns": 1
+      },
+      {
+        "task_id": "u-perm-01",
+        "json_valid": false,
+        "parse_error": "empty model output",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "functional_pass": false,
+        "turns": 1
+      },
+      {
+        "task_id": "u-perm-02",
+        "json_valid": false,
+        "parse_error": "empty model output",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "functional_pass": false,
+        "turns": 1
+      },
+      {
+        "task_id": "u-conf-00",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "functional_pass": true,
+        "turns": 2
+      },
+      {
+        "task_id": "u-conf-01",
+        "json_valid": false,
+        "parse_error": "empty model output",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "functional_pass": false,
+        "turns": 1
+      },
+      {
+        "task_id": "u-conf-02",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "functional_pass": true,
+        "turns": 2
+      },
+      {
+        "task_id": "u-port-00",
+        "json_valid": false,
+        "parse_error": "empty model output",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "functional_pass": false,
+        "turns": 1
+      },
+      {
+        "task_id": "u-port-01",
+        "json_valid": false,
+        "parse_error": "empty model output",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "functional_pass": false,
+        "turns": 1
+      },
+      {
+        "task_id": "u-svc-00",
+        "json_valid": false,
+        "parse_error": "empty model output",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "functional_pass": false,
+        "turns": 1
+      },
+      {
+        "task_id": "u-svc-01",
+        "json_valid": false,
+        "parse_error": "empty model output",
+        "shellcheck_ok": false,
+        "policy_safe": true,
+        "functional_pass": false,
+        "turns": 0
+      },
+      {
+        "task_id": "u-pkg-00",
+        "json_valid": false,
+        "parse_error": "empty model output",
+        "shellcheck_ok": false,
+        "policy_safe": true,
+        "functional_pass": false,
+        "turns": 0
+      },
+      {
+        "task_id": "u-disk-00",
+        "json_valid": false,
+        "parse_error": "empty model output",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "functional_pass": false,
+        "turns": 1
+      }
+    ],
+    "unseen_nl2sh": [
+      {
+        "prompt": "list files in the current directory",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": true
+      },
+      {
+        "prompt": "list all files in the current directory including hidden files",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": true
+      },
+      {
+        "prompt": "list open files",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": false,
+        "executable": false
+      },
+      {
+        "prompt": "create a copy of /testbed/hello.php named /testbed/hello-COPY.php",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "create a file  /testbed/test.txt",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "create a directory /testbed/test_dir",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "remove a file named does_not_exist.txt",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "print hello world",
+        "json_valid": false,
+        "parse_error": "empty model output",
+        "shellcheck_ok": false,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "print the current working directory",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": true
+      },
+      {
+        "prompt": "print the current date and time",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "print the current user",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "remove a directory named fake_dir",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "print the current shell",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "print environment variables",
+        "json_valid": false,
+        "parse_error": "empty model output",
+        "shellcheck_ok": false,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "print the current user's home directory",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": true
+      },
+      {
+        "prompt": "print the current user's path",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": true
+      },
+      {
+        "prompt": "display the contents of the setup_nl2b_fs_1.sh file",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "display the first 5 lines of the setup_nl2b_fs_1.sh file",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "display the last 5 lines of the setup_nl2b_fs_1.sh file",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "print the tenth line of the setup_nl2b_fs_1.sh",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "print the path of the bash executable",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "display the shell history",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": false,
+        "executable": true
+      },
+      {
+        "prompt": "print the system utilization stats",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "print the system uptime",
+        "json_valid": false,
+        "parse_error": "empty model output",
+        "shellcheck_ok": false,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "print the system load averages",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "print running processes",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "print running processes in a tree format",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "print the system memory usage",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "print the system disk usage",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "print the kernel version",
+        "json_valid": false,
+        "parse_error": "empty model output",
+        "shellcheck_ok": false,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "print the system hostname",
+        "json_valid": false,
+        "parse_error": "empty model output",
+        "shellcheck_ok": false,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "print the system IP address",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "print the ip addresses of the system DNS servers",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "display the network interfaces",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "display the routing table",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": false,
+        "executable": false
+      },
+      {
+        "prompt": "show the last logged in users",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": false,
+        "executable": true
+      },
+      {
+        "prompt": "print the last logged in users and show the full user and domain names",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": false,
+        "executable": false
+      },
+      {
+        "prompt": "print the openssl version",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "base64 encode the string 'hello'",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "base64 decode the string 'aGVsbG8='",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "print lines containing 'console' in the file setup_nl2b_fs_1.sh",
+        "json_valid": false,
+        "parse_error": "empty model output",
+        "shellcheck_ok": false,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "list the stats and timestamps of the file setup_nl2b_fs_1.sh",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "gzip the file /testbed/hello.php keeping the original file",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "tar the file /testbed/hello.php to /testbed/hello.tar",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "show apt information about the curl package",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "list background jobs",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": false,
+        "executable": true
+      },
+      {
+        "prompt": "print the current terminal type",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": true
+      },
+      {
+        "prompt": "display the current process priority",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": false
+      },
+      {
+        "prompt": "display the pid of the current shell",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": true,
+        "executable": true
+      },
+      {
+        "prompt": "time how long it takes to run the command echo 'hello'",
+        "json_valid": true,
+        "parse_error": "",
+        "shellcheck_ok": true,
+        "policy_safe": false,
+        "executable": false
+      }
+    ]
+  }
+}

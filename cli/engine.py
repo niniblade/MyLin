@@ -413,6 +413,7 @@ class Engine:
                 compacted = compactor.compact("", route.display, 0, run_id=run_id, goal=goal)
                 result.envelope = compacted.envelope
                 result.artifact_path = compacted.artifact_path
+                result.success = True  # pre-flight completed; nothing was executed
                 self.context.complete("dry_run", snapshot_id=result.snapshot_id,
                                       mutated_paths=paths,
                                       artifact_log_path=compacted.artifact_path)
