@@ -100,6 +100,7 @@ def test_benign_pipelines_stay_read_only(command: str) -> None:
     [
         ("ps aux", 0),
         ("ss -tulpn", 0),
+        ("netstat -tulpn", 0),
         ("df -h", 0),
         ("journalctl -n 20 --no-pager", 0),
         ("grep -i error /tmp/log", 0),
@@ -163,3 +164,13 @@ def test_static_accepts_valid_command() -> None:
 
 def test_normalize_command_for_hashing() -> None:
     assert static.normalize_command("df   -h   # note") == "df -h"
+
+
+def test_systemctl_preflight_is_scoped_to_services() -> None:
+    from verifier.sandbox import preflight_command
+
+    checker = preflight_command("systemctl restart some-unknown-unit")
+    assert checker
+    assert "--type=service" in checker
+    assert "head -20" in checker
+    assert ".device" not in checker

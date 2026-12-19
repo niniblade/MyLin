@@ -17,7 +17,7 @@ from .static import parse
 
 TIER0_BINARIES: frozenset[str] = frozenset(
     {
-        "ps", "ss", "df", "du", "journalctl", "grep", "egrep", "fgrep", "find",
+        "ps", "ss", "netstat", "df", "du", "journalctl", "grep", "egrep", "fgrep", "find",
         "stat", "ls", "cat", "head", "tail", "which", "whereis", "whoami", "id",
         "uname", "hostname", "date", "echo", "printf", "true", "false", "sleep",
         "wc", "sort", "uniq", "cut", "tr", "paste", "pwd", "env", "printenv",

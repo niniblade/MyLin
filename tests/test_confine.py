@@ -51,6 +51,19 @@ def test_seccomp_kills_blocked_syscall(tmp_path: Path) -> None:
     assert info.seccomp_enforced
 
 
+@pytest.mark.skipif(
+    not Path("/run/dbus/system_bus_socket").exists(),
+    reason="no system bus socket on this host",
+)
+def test_readonly_systemctl_query_can_resolve_system_bus() -> None:
+    proc, info = confine.run_confined(
+        "systemctl --failed --no-legend", cwd="/tmp", writable_paths=("/tmp",), timeout=15
+    )
+    combined = proc.stdout + proc.stderr
+    assert "Operation not permitted" not in combined
+    assert info.landlock_enforced
+
+
 def test_supported_access_bits_tracks_abi() -> None:
     assert confine.supported_access_bits(None) == 0
     assert confine.supported_access_bits(1) == (1 << 13) - 1

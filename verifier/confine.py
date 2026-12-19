@@ -230,6 +230,12 @@ def apply_confinement(
             if "/" in writable_paths:
                 root_access |= WRITE_ACCESS & handled
             rules: list[tuple[int, int]] = [(root_access, "/")]
+            # Read-only systemd queries (systemctl status/is-active/--failed)
+            # resolve the system bus Unix socket, which Landlock gates with
+            # LANDLOCK_ACCESS_FS_RESOLVE_UNIX (ABI 5+) in addition to reads.
+            for special in ("/run/dbus", "/run/systemd"):
+                if os.path.isdir(special):
+                    rules.append(((READ_ONLY_ACCESS | FS_RESOLVE_UNIX) & handled, special))
             for path in dict.fromkeys(writable_paths):
                 if not path or path == "/":
                     continue

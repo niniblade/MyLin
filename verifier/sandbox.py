@@ -235,8 +235,12 @@ def preflight_command(command: str) -> str | None:
             unit = match.group(1) if match else ""
             candidate = f"/etc/systemd/system/{unit}" if unit else ""
             if candidate and os.path.exists(candidate):
-                return f"systemd-analyze verify {candidate}"
-            return f"systemctl cat {unit}".strip() if unit else "systemctl list-units --no-pager"
+                return f"systemd-analyze verify {candidate} | head -20"
+            if unit:
+                return f"systemctl cat {unit} | head -20"
+            # Scope the fallback to services only; unscoped list-units dumps
+            # dozens of irrelevant .device units.
+            return "systemctl list-units --type=service --no-pager | head -20"
         if kind == "nginx":
             return "nginx -t"
         if kind == "sshd":

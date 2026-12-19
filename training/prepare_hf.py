@@ -43,23 +43,23 @@ def main() -> None:
             manifest["files"][name] = {"sha256": sha256(target), "size": target.stat().st_size}
 
     for gguf in sorted(args.gguf_dir.glob("*.gguf")):
-        target = out / gguf.name
+        quant = "Q4_K_M" if "Q4_K_M" in gguf.name else ("Q6_K" if "Q6_K" in gguf.name else None)
+        name = f"MyLin.{quant}.gguf" if quant else gguf.name
+        target = out / name
         if not target.exists() or target.stat().st_size != gguf.stat().st_size:
             shutil.copy2(gguf, target)
-        manifest["files"][gguf.name] = {
+        manifest["files"][name] = {
             "sha256": sha256(target),
             "size": target.stat().st_size,
+            "source": gguf.name,
         }
 
     card = out / "README.md"
-    card.write_text(
-        "# Qwen3-4B-Instruct-2507 Orchestrator (SFT+GRPO)\n\n"
-        "Fine-tuned on 5,099 Docker-verified Linux diagnostic trajectories with "
-        "assistant-only loss and verifiable GRPO rewards. Use with llama-server "
-        "and the v2.1 JSON Schema from `cli/schema.py`; set "
-        "`chat_template_kwargs={\"enable_thinking\": false}`.\n\n"
-        "See the project README for architecture, safety gates and benchmarks.\n"
-    )
+    source_card = Path(__file__).parent / "HF_README.md"
+    if source_card.exists():
+        card.write_text(source_card.read_text())
+    else:  # minimal fallback card
+        card.write_text("# MyLin\n\nSee the project README for details.\n")
     manifest["files"]["README.md"] = {"sha256": sha256(card)}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2))
     print(f"staged {len(manifest['files'])} files in {out}")

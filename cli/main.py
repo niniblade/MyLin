@@ -66,6 +66,18 @@ def _show(result: RunResult) -> None:
     )
     if result.profile_triggered:
         console.print(f"[dim]Triggered probes: {', '.join(result.profile_triggered)}[/]")
+    if result.commands:
+        console.print("[bold]commands:[/]")
+        for command in result.commands:
+            console.print(f"  $ {command}")
+    if result.envelope:
+        console.print(
+            Panel(
+                Text(result.envelope[:8000]),
+                title="compacted stdout/stderr",
+                border_style="dim",
+            )
+        )
 
 
 def build_parser() -> argparse.ArgumentParser:
