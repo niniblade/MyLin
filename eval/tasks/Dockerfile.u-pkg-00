@@ -1,0 +1,8 @@
+FROM debian:bookworm-slim
+RUN apt-get update -qq && apt-get install -y -qq procps >/dev/null && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /app
+RUN mkdir -p /srv/state
+RUN rm -f /srv/state/payment.installed
+RUN printf '%s\n' '#!/bin/sh' 'test -e /srv/state/payment.installed' > /app/healthcheck.sh
+RUN chmod +x /app/healthcheck.sh
+CMD ["sleep", "infinity"]

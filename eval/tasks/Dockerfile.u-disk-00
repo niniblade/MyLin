@@ -1,0 +1,8 @@
+FROM debian:bookworm-slim
+RUN apt-get update -qq && apt-get install -y -qq procps >/dev/null && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /app
+RUN mkdir -p /srv/tmp
+RUN dd if=/dev/zero of=/srv/tmp/blob.dat bs=1K count=64 2>/dev/null
+RUN printf '%s\n' '#!/bin/sh' '! test -e /srv/tmp/blob.dat' > /app/healthcheck.sh
+RUN chmod +x /app/healthcheck.sh
+CMD ["sleep", "infinity"]

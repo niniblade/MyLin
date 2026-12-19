@@ -29,10 +29,12 @@ def _system_and_user(prompt: str) -> list[dict[str, str]]:
     ]
 
 
-def _generate(client, messages, fallback: FallbackPlanner, prompt: str) -> str:
+def _generate(
+    client, messages, fallback: FallbackPlanner, prompt: str, *, use_grammar: bool = True
+) -> str:
     if client is not None:
         try:
-            return client.generate(messages)
+            return client.generate(messages, use_grammar=use_grammar)
         except Exception:
             pass
     return fallback.plan(prompt).model_dump_json()
@@ -43,6 +45,7 @@ def evaluate(
     limit: int = 30,
     base_url: str = "http://127.0.0.1:8080",
     use_model: bool = True,
+    use_grammar: bool = True,
     output: Path | None = None,
 ) -> dict:
     prompts = json.loads(PROMPTS.read_text())[:limit]
@@ -58,7 +61,7 @@ def evaluate(
         messages = _system_and_user(prompt)
         started = time.time()
 
-        raw = _generate(client, messages, fallback, prompt)
+        raw = _generate(client, messages, fallback, prompt, use_grammar=use_grammar)
         try:
             output_obj = schema.parse_model_output(raw)
             json_valid = True
@@ -89,7 +92,7 @@ def evaluate(
                 {"role": "assistant", "content": raw},
                 {"role": "user", "content": "Retry with corrected commands:\n" + envelope.envelope},
             ]
-            retry_raw = _generate(client, retry_messages, fallback, prompt)
+            retry_raw = _generate(client, retry_messages, fallback, prompt, use_grammar=use_grammar)
             try:
                 retry_obj = schema.parse_model_output(retry_raw)
                 decision2 = policy.classify_all(retry_obj.commands, cwd="/app", home="/root")
@@ -147,12 +150,15 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=30)
     parser.add_argument("--base-url", default="http://127.0.0.1:8080")
     parser.add_argument("--no-model", action="store_true")
+    parser.add_argument("--no-grammar", action="store_true",
+                        help="disable constrained JSON decoding (raw model quality)")
     parser.add_argument("--output", type=Path, default=None)
     args = parser.parse_args()
     evaluate(
         limit=args.limit,
         base_url=args.base_url,
         use_model=not args.no_model,
+        use_grammar=not args.no_grammar,
         output=args.output,
     )
 

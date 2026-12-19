@@ -1,0 +1,8 @@
+FROM debian:bookworm-slim
+RUN apt-get update -qq && apt-get install -y -qq procps >/dev/null && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /app
+RUN mkdir -p /srv/data/cache
+RUN chmod 711 /srv/data/cache
+RUN printf '%s\n' '#!/bin/sh' '[ "$(stat -c %a /srv/data/cache)" = 755 ]' > /app/healthcheck.sh
+RUN chmod +x /app/healthcheck.sh
+CMD ["sleep", "infinity"]

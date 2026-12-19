@@ -40,15 +40,32 @@ class LlamaClient:
         except Exception:
             return False
 
-    def generate(self, messages: list[dict[str, str]], *, temperature: float = 0.0) -> str:
+    def generate(
+        self,
+        messages: list[dict[str, str]],
+        *,
+        temperature: float = 0.1,
+        use_grammar: bool = True,
+    ) -> str:
+        """Call llama-server.
+
+        Qwen3-4B-Instruct-2507 is tuned for top_p=0.8 / top_k=20 / min_p=0.0;
+        llama.cpp otherwise defaults min_p to 0.1, which skews its sampling.
+        ``use_grammar=False`` disables the constrained JSON decoder so eval
+        can measure raw model quality separately from GBNF correctness.
+        """
         payload = {
             "model": "local",
             "messages": messages,
             "temperature": temperature,
+            "top_p": 0.8,
+            "top_k": 20,
+            "min_p": 0.0,
             "max_tokens": 1200,
-            "response_format": schema.response_format(),
             "chat_template_kwargs": {"enable_thinking": False},
         }
+        if use_grammar:
+            payload["response_format"] = schema.response_format()
         try:
             with httpx.Client(timeout=self.timeout) as client:
                 response = client.post(

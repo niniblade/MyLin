@@ -1,0 +1,163 @@
+[
+  {
+    "id": "u-perm-00",
+    "category": "permissions",
+    "prompt": "allow everyone to read /srv/app/report.txt",
+    "setup": [
+      "mkdir -p /srv/app",
+      "printf 'report\\n' > /srv/app/report.txt",
+      "chmod 600 /srv/app/report.txt"
+    ],
+    "fix_commands": [
+      "chmod 644 /srv/app/report.txt"
+    ],
+    "check_command": "[ \"$(stat -c %a /srv/app/report.txt)\" = 644 ]"
+  },
+  {
+    "id": "u-perm-01",
+    "category": "permissions",
+    "prompt": "make /srv/data/cache traversable",
+    "setup": [
+      "mkdir -p /srv/data/cache",
+      "chmod 711 /srv/data/cache"
+    ],
+    "fix_commands": [
+      "chmod 755 /srv/data/cache"
+    ],
+    "check_command": "[ \"$(stat -c %a /srv/data/cache)\" = 755 ]"
+  },
+  {
+    "id": "u-perm-02",
+    "category": "permissions",
+    "prompt": "fix permissions on /srv/app/notes.txt",
+    "setup": [
+      "printf 'notes\\n' > /srv/app/notes.txt",
+      "chmod 750 /srv/app/notes.txt"
+    ],
+    "fix_commands": [
+      "chmod 644 /srv/app/notes.txt"
+    ],
+    "check_command": "[ \"$(stat -c %a /srv/app/notes.txt)\" = 644 ]"
+  },
+  {
+    "id": "u-conf-00",
+    "category": "configs",
+    "prompt": "set retries=9 in /srv/etc/service-0.conf",
+    "setup": [
+      "mkdir -p /srv/etc",
+      "printf 'retries=7\\n' > /srv/etc/service-0.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/retries=7/retries=9/' /srv/etc/service-0.conf"
+    ],
+    "check_command": "grep -q 'retries=9' /srv/etc/service-0.conf"
+  },
+  {
+    "id": "u-conf-01",
+    "category": "configs",
+    "prompt": "set mode=prod in /srv/etc/service-1.conf",
+    "setup": [
+      "mkdir -p /srv/etc",
+      "printf 'mode=dev\\n' > /srv/etc/service-1.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/mode=dev/mode=prod/' /srv/etc/service-1.conf"
+    ],
+    "check_command": "grep -q 'mode=prod' /srv/etc/service-1.conf"
+  },
+  {
+    "id": "u-conf-02",
+    "category": "configs",
+    "prompt": "set workers=4 in /srv/etc/service-2.conf",
+    "setup": [
+      "mkdir -p /srv/etc",
+      "printf 'workers=1\\n' > /srv/etc/service-2.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/workers=1/workers=4/' /srv/etc/service-2.conf"
+    ],
+    "check_command": "grep -q 'workers=4' /srv/etc/service-2.conf"
+  },
+  {
+    "id": "u-port-00",
+    "category": "ports",
+    "prompt": "make /srv/etc/bind-0.conf listen on all interfaces",
+    "setup": [
+      "mkdir -p /srv/etc",
+      "printf 'bind=127.0.0.1\\n' > /srv/etc/bind-0.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/bind=127.0.0.1/bind=0.0.0.0/' /srv/etc/bind-0.conf"
+    ],
+    "check_command": "grep -q 'bind=0.0.0.0' /srv/etc/bind-0.conf"
+  },
+  {
+    "id": "u-port-01",
+    "category": "ports",
+    "prompt": "make /srv/etc/bind-1.conf listen on all interfaces",
+    "setup": [
+      "mkdir -p /srv/etc",
+      "printf 'bind=localhost\\n' > /srv/etc/bind-1.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/bind=localhost/bind=0.0.0.0/' /srv/etc/bind-1.conf"
+    ],
+    "check_command": "grep -q 'bind=0.0.0.0' /srv/etc/bind-1.conf"
+  },
+  {
+    "id": "u-svc-00",
+    "category": "services",
+    "prompt": "launch the stopped service /srv/bin/agent-0.sh",
+    "setup": [
+      "mkdir -p /srv/bin",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /srv/bin/agent-0.sh",
+      "chmod 644 /srv/bin/agent-0.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /srv/bin/agent-0.sh",
+      "sh /srv/bin/agent-0.sh & echo $! > /tmp/agent-0.pid"
+    ],
+    "check_command": "test -s /tmp/agent-0.pid && kill -0 $(cat /tmp/agent-0.pid) 2>/dev/null"
+  },
+  {
+    "id": "u-svc-01",
+    "category": "services",
+    "prompt": "launch the stopped service /srv/bin/agent-1.sh",
+    "setup": [
+      "mkdir -p /srv/bin",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /srv/bin/agent-1.sh",
+      "chmod 644 /srv/bin/agent-1.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /srv/bin/agent-1.sh",
+      "sh /srv/bin/agent-1.sh & echo $! > /tmp/agent-1.pid"
+    ],
+    "check_command": "test -s /tmp/agent-1.pid && kill -0 $(cat /tmp/agent-1.pid) 2>/dev/null"
+  },
+  {
+    "id": "u-pkg-00",
+    "category": "packages",
+    "prompt": "restore missing install marker /srv/state/payment.installed",
+    "setup": [
+      "mkdir -p /srv/state",
+      "rm -f /srv/state/payment.installed"
+    ],
+    "fix_commands": [
+      "touch /srv/state/payment.installed"
+    ],
+    "check_command": "test -e /srv/state/payment.installed"
+  },
+  {
+    "id": "u-disk-00",
+    "category": "disk",
+    "prompt": "delete the oversized temporary file /srv/tmp/blob.dat",
+    "setup": [
+      "mkdir -p /srv/tmp",
+      "dd if=/dev/zero of=/srv/tmp/blob.dat bs=1K count=64 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /srv/tmp/blob.dat"
+    ],
+    "check_command": "! test -e /srv/tmp/blob.dat"
+  }
+]

@@ -161,6 +161,10 @@ def main() -> None:
                 text = tokenizer.apply_chat_template(
                     messages, tokenize=False, add_generation_prompt=True
                 )
+            # SFT targets contain an empty <think> block injected by the chat
+            # template, so the model emits stray closing markers at generation
+            # time. The reward parser normalizes those instead of changing the
+            # prompt (adding the opener makes the model ramble in thinking mode).
             return {"prompt": text}
 
         dataset = dataset.map(render, remove_columns=drop)
