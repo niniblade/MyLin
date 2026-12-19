@@ -34,6 +34,10 @@ def _seed_ledger(audit: AuditLog) -> list[dict]:
 
 def _confirm(decision: policy.PolicyDecision, route: sandbox.RouteResult) -> bool:
     """Interactive confirmation. Non-interactive sessions fail closed."""
+    if route.commands:
+        console.print("[bold]Proposed commands:[/]")
+        for command in route.commands:
+            console.print(f"  $ {command}")
     console.print(
         Panel(
             route.display[:3000],
@@ -55,6 +59,29 @@ def _confirm(decision: policy.PolicyDecision, route: sandbox.RouteResult) -> boo
     return False
 
 
+_SECTION_MARKERS = {"[error evidence]", "[first lines]", "[last lines]", "[full log]"}
+
+
+def _clean_output(result: RunResult) -> str:
+    """Render readable stdout/stderr lines with a pointer to the full log."""
+    if not result.envelope:
+        return ""
+    lines: list[str] = []
+    for line in result.envelope.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("<") or stripped.startswith("[/"):
+            continue
+        if stripped in _SECTION_MARKERS or stripped.startswith("goal:"):
+            continue
+        lines.append(stripped)
+    visible = lines[:20]
+    if len(lines) > 20:
+        visible.append(f"... ({len(lines) - 20} more lines)")
+    if result.artifact_path:
+        visible.append(f"Full log: {result.artifact_path}")
+    return "\n".join(visible)
+
+
 def _show(result: RunResult) -> None:
     style = "green" if result.success else ("red" if result.blocked else "yellow")
     console.print(
@@ -70,10 +97,11 @@ def _show(result: RunResult) -> None:
         console.print("[bold]commands:[/]")
         for command in result.commands:
             console.print(f"  $ {command}")
-    if result.envelope:
+    cleaned = _clean_output(result)
+    if cleaned:
         console.print(
             Panel(
-                Text(result.envelope[:8000]),
+                Text(cleaned),
                 title="compacted stdout/stderr",
                 border_style="dim",
             )

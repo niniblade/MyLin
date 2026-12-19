@@ -40,6 +40,8 @@ def fake_runner(command: str, timeout: int = 4) -> str:
         ("pip install fails in venv", ["dev_build"]),
         ("free disk space and failed services", ["storage", "services"]),
         ("hello world", []),
+        ("generate a report of my processes", []),
+        ("write a report about disk space", ["storage"]),
     ],
 )
 def test_trigger_routing(goal: str, expected: list[str]) -> None:

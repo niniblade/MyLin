@@ -388,8 +388,23 @@ class Engine:
             route = sandbox.route(
                 joined, decision.tier, cwd=os.getcwd(), writable_paths=writable
             )
+            route.commands = tuple(output.commands)
             self._log("route", run_id=run_id, goal=goal, tier=decision.tier,
                       outcome="routed", detail={"kind": route.kind, "warnings": route.warnings})
+
+            # Dry-run stops here: show the plan and pre-flight output, never
+            # prompt for approval, snapshot, or mutate anything.
+            if dry_run:
+                compacted = compactor.compact("", route.display, 0, run_id=run_id, goal=goal)
+                result.envelope = compacted.envelope
+                result.artifact_path = compacted.artifact_path
+                result.success = True
+                result.reasons.extend(route.warnings)
+                self.context.complete(
+                    "dry_run", artifact_log_path=compacted.artifact_path
+                )
+                return result
+
             if decision.tier >= 1:
                 if route.diff is not None and not route.diff.success:
                     result.reasons.extend(route.diff.warnings or ["sandbox dry-run failed"])
@@ -408,17 +423,7 @@ class Engine:
                 self._log("snapshot", run_id=run_id, tx_id=snap.tx_id, goal=goal,
                           outcome="snapshot", detail=snap.to_dict())
 
-            # 6. Confined execution (or dry-run only).
-            if dry_run:
-                compacted = compactor.compact("", route.display, 0, run_id=run_id, goal=goal)
-                result.envelope = compacted.envelope
-                result.artifact_path = compacted.artifact_path
-                result.success = True  # pre-flight completed; nothing was executed
-                self.context.complete("dry_run", snapshot_id=result.snapshot_id,
-                                      mutated_paths=paths,
-                                      artifact_log_path=compacted.artifact_path)
-                return result
-
+            # 6. Confined execution.
             confined_paths = ("/",) if decision.tier == 2 else (os.getcwd(), "/tmp")
             proc, confinement = confine.run_confined(
                 joined,

@@ -295,6 +295,7 @@ class RouteResult:
     diff: DiffResult | None = None
     preflight: PreflightResult | None = None
     warnings: list[str] = field(default_factory=list)
+    commands: tuple[str, ...] = ()
 
     @property
     def display(self) -> str:

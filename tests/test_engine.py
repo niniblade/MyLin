@@ -65,6 +65,49 @@ def test_engine_runs_tier0_and_flushes_episode() -> None:
     assert result.artifact_path
 
 
+def test_dry_run_never_prompts_or_snapshots(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("ORCHESTRATOR_STATE_DIR", str(tmp_path / "state"))
+    target = tmp_path / "dry_run.txt"
+    target.write_text("alpha\n")
+
+    class FakeClient:
+        def generate(self, messages):
+            return json.dumps({
+                "diagnosis": "edit", "commands": [f"sed -i 's/alpha/beta/' {target}"],
+                "risk_tier": 1, "secondary_check": None,
+            })
+
+    prompted: list[bool] = []
+    ctx = ContextManager()
+    result = engine.Engine(
+        client=FakeClient(),
+        context_manager=ctx,
+        confirmation=lambda decision, route: prompted.append(True) or True,
+    ).run("edit the file", dry_run=True)
+    assert result.success
+    assert not result.blocked
+    assert not prompted
+    assert result.snapshot_id is None
+    assert target.read_text() == "alpha\n"
+    assert ctx.episode is None
+
+
+def test_clean_output_strips_xml_envelope() -> None:
+    from cli.main import _clean_output
+
+    result = engine.RunResult(
+        goal="x", run_id="r", success=True,
+        envelope="<execution_result exit_code=0>\n[first lines]\nhello world\n"
+                 "[full log] /tmp/x.log\n</execution_result>",
+        artifact_path="/tmp/x.log",
+    )
+    rendered = _clean_output(result)
+    assert "hello world" in rendered
+    assert "<execution_result" not in rendered
+    assert "[first lines]" not in rendered
+    assert "Full log: /tmp/x.log" in rendered
+
+
 def test_engine_uses_model_output_not_self_reported_tier() -> None:
     """A model claiming risk_tier=0 for sudo is still routed as Tier 2."""
     ctx = ContextManager()

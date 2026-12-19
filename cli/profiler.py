@@ -74,7 +74,10 @@ class Probe:
 
     def matches(self, goal: str) -> bool:
         lowered = goal.lower()
-        return any(keyword in lowered for keyword in self.keywords)
+        return any(
+            re.search(rf"\b{re.escape(keyword)}\b", lowered)
+            for keyword in self.keywords
+        )
 
 
 CORE_PROBES: tuple[tuple[str, str], ...] = (
