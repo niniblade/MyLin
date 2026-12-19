@@ -17,6 +17,10 @@ state/
 # Generated corpora / trajectory exports (reproducible via dataset modules)
 dataset/data/
 
+# Training artifacts
+outputs/
+unsloth_compiled_cache/
+
 # Editor/OS noise
 .DS_Store
 *.swp

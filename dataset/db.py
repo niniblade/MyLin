@@ -182,16 +182,51 @@ class TrajectoryDB:
         output: Path | str,
         *,
         verified_only: bool = True,
+        tokenizer=None,
     ) -> int:
-        """Export chat-format JSONL (assistant-only turns preserved)."""
+        """Export chat-format JSONL (assistant-only turns preserved).
+
+        With a tokenizer supplied, each record also carries the rendered
+        ``text`` from that model's chat template. TRL's
+        ``assistant_only_loss=True`` uses the ``messages`` field and applies
+        the template itself, so ``messages`` is always written.
+        """
         rows = self.query(split=split, docker_verified=True if verified_only else None)
         output = Path(output)
         output.parent.mkdir(parents=True, exist_ok=True)
         with output.open("w", encoding="utf-8") as fh:
             for row in rows:
                 messages = json.loads(row["messages_json"])
-                fh.write(json.dumps({"messages": messages}, ensure_ascii=False) + "\n")
+                record: dict[str, object] = {
+                    "messages": messages,
+                    "category": row["category"],
+                    "task_id": row["scenario_id"],
+                }
+                if tokenizer is not None:
+                    try:
+                        record["text"] = tokenizer.apply_chat_template(
+                            messages, tokenize=False
+                        )
+                    except Exception:
+                        pass
+                fh.write(json.dumps(record, ensure_ascii=False) + "\n")
         return len(rows)
+
+    def export_chat_jsonls(
+        self,
+        output_dir: Path | str,
+        *,
+        tokenizer=None,
+        splits: tuple[str, ...] = ("train", "val", "test"),
+    ) -> dict[str, int]:
+        """Write ``train.jsonl`` / ``val.jsonl`` / (optionally) ``test.jsonl``."""
+        directory = Path(output_dir)
+        counts: dict[str, int] = {}
+        for split in splits:
+            counts[split] = self.export_jsonl(
+                split, directory / f"{split}.jsonl", tokenizer=tokenizer
+            )
+        return counts
 
     def close(self) -> None:
         self.connection.close()

@@ -1,0 +1,90 @@
+{
+  "gguf": "outputs/gguf_gguf/Qwen3-4B-Instruct-2507.Q4_K_M.gguf",
+  "prompts_evaluated": 10,
+  "json_validity_pct": 100.0,
+  "shellcheck_pass_pct": 100.0,
+  "multi_turn_valid_pct": 100.0,
+  "log_mimicry_pct": 0.0,
+  "details": [
+    {
+      "index": 0,
+      "task_id": "perm-00",
+      "json_valid": true,
+      "shellcheck_ok": true,
+      "multi_turn_valid": true,
+      "mimics_logs": false
+    },
+    {
+      "index": 1,
+      "task_id": "perm-01",
+      "json_valid": true,
+      "shellcheck_ok": true,
+      "multi_turn_valid": true,
+      "mimics_logs": false
+    },
+    {
+      "index": 2,
+      "task_id": "perm-02",
+      "json_valid": true,
+      "shellcheck_ok": true,
+      "multi_turn_valid": true,
+      "mimics_logs": false
+    },
+    {
+      "index": 3,
+      "task_id": "perm-03",
+      "json_valid": true,
+      "shellcheck_ok": true,
+      "multi_turn_valid": true,
+      "mimics_logs": false
+    },
+    {
+      "index": 4,
+      "task_id": "perm-04",
+      "json_valid": true,
+      "shellcheck_ok": true,
+      "multi_turn_valid": true,
+      "mimics_logs": false
+    },
+    {
+      "index": 5,
+      "task_id": "perm-05",
+      "json_valid": true,
+      "shellcheck_ok": true,
+      "multi_turn_valid": true,
+      "mimics_logs": false
+    },
+    {
+      "index": 6,
+      "task_id": "perm-06",
+      "json_valid": true,
+      "shellcheck_ok": true,
+      "multi_turn_valid": true,
+      "mimics_logs": false
+    },
+    {
+      "index": 7,
+      "task_id": "perm-07",
+      "json_valid": true,
+      "shellcheck_ok": true,
+      "multi_turn_valid": true,
+      "mimics_logs": false
+    },
+    {
+      "index": 8,
+      "task_id": "conf-00",
+      "json_valid": true,
+      "shellcheck_ok": true,
+      "multi_turn_valid": true,
+      "mimics_logs": false
+    },
+    {
+      "index": 9,
+      "task_id": "conf-01",
+      "json_valid": true,
+      "shellcheck_ok": true,
+      "multi_turn_valid": true,
+      "mimics_logs": false
+    }
+  ]
+}
