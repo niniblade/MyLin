@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
 from typing import Sequence
 
 from rich.console import Console
@@ -11,6 +12,7 @@ from rich.panel import Panel
 from rich.text import Text
 
 from .audit import AuditLog
+from .compactor import strip_ansi
 from .context import ContextManager
 from .engine import Engine, LlamaClient, RunResult
 from verifier import policy, sandbox, snapshot
@@ -59,21 +61,31 @@ def _confirm(decision: policy.PolicyDecision, route: sandbox.RouteResult) -> boo
     return False
 
 
-_SECTION_MARKERS = {"[error evidence]", "[first lines]", "[last lines]", "[full log]"}
-
-
 def _clean_output(result: RunResult) -> str:
-    """Render readable stdout/stderr lines with a pointer to the full log."""
-    if not result.envelope:
+    """Render the first 20 lines of raw stdout/stderr, not the retry envelope.
+
+    Short outputs therefore appear exactly once. If the process produced no
+    captured output (e.g. a restored session), fall back to the saved log.
+    """
+    if result.stdout or result.stderr:
+        raw = f"{result.stdout or ''}\n{result.stderr or ''}"
+        lines = [
+            line.rstrip()
+            for line in strip_ansi(raw).splitlines()
+            if line.strip()
+        ]
+    elif result.artifact_path and Path(result.artifact_path).exists():
+        text = strip_ansi(Path(result.artifact_path).read_text(
+            encoding="utf-8", errors="replace"
+        ))
+        lines = [
+            line.rstrip()
+            for line in text.splitlines()
+            if line.strip() and not line.startswith("===")
+        ]
+    else:
         return ""
-    lines: list[str] = []
-    for line in result.envelope.splitlines():
-        stripped = line.strip()
-        if not stripped or stripped.startswith("<") or stripped.startswith("[/"):
-            continue
-        if stripped in _SECTION_MARKERS or stripped.startswith("goal:"):
-            continue
-        lines.append(stripped)
+
     visible = lines[:20]
     if len(lines) > 20:
         visible.append(f"... ({len(lines) - 20} more lines)")

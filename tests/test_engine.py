@@ -92,17 +92,20 @@ def test_dry_run_never_prompts_or_snapshots(tmp_path, monkeypatch) -> None:
     assert ctx.episode is None
 
 
-def test_clean_output_strips_xml_envelope() -> None:
+def test_clean_output_uses_raw_stdout_once() -> None:
     from cli.main import _clean_output
 
     result = engine.RunResult(
         goal="x", run_id="r", success=True,
-        envelope="<execution_result exit_code=0>\n[first lines]\nhello world\n"
-                 "[full log] /tmp/x.log\n</execution_result>",
+        stdout="hello world\nsecond line\n",
+        stderr="warning detail\n",
+        envelope="<execution_result exit_code=0>\nhello world\n"
+                 "[first lines]\nhello world\n</execution_result>",
         artifact_path="/tmp/x.log",
     )
     rendered = _clean_output(result)
-    assert "hello world" in rendered
+    assert rendered.count("hello world") == 1
+    assert "warning detail" in rendered
     assert "<execution_result" not in rendered
     assert "[first lines]" not in rendered
     assert "Full log: /tmp/x.log" in rendered

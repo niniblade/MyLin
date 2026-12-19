@@ -220,6 +220,8 @@ class RunResult:
     commands: list[str] = field(default_factory=list)
     reasons: list[str] = field(default_factory=list)
     envelope: str = ""
+    stdout: str = ""
+    stderr: str = ""
     artifact_path: str | None = None
     snapshot_id: str | None = None
     restored: bool = False
@@ -397,6 +399,7 @@ class Engine:
             if dry_run:
                 compacted = compactor.compact("", route.display, 0, run_id=run_id, goal=goal)
                 result.envelope = compacted.envelope
+                result.stdout = route.display
                 result.artifact_path = compacted.artifact_path
                 result.success = True
                 result.reasons.extend(route.warnings)
@@ -437,6 +440,8 @@ class Engine:
                 proc.stdout, proc.stderr, proc.returncode, run_id=run_id, goal=goal
             )
             result.envelope = compacted.envelope
+            result.stdout = proc.stdout or ""
+            result.stderr = proc.stderr or ""
             result.artifact_path = compacted.artifact_path
             self._log("executed", run_id=run_id, tx_id=result.snapshot_id, goal=goal,
                       command=joined, tier=decision.tier, exit_code=proc.returncode,

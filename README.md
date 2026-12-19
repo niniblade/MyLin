@@ -1,152 +1,167 @@
-# Linux Orchestrator (Hardened Agentic CLI)
+# Linux Orchestrator (`MyLin`)
 
-A locally hosted Linux diagnostic and orchestration CLI. The model proposes
-plans; **deterministic OS primitives enforce safety**. Every generated command
-is treated as untrusted input.
+> **A locally hosted, hardened Linux diagnostic and orchestration CLI.**  
+> The fine-tuned 4B model proposes structured plans; **deterministic OS primitives enforce safety**. Every generated command is treated as untrusted input.
+
+[![Model & Dataset on Hugging Face](https://img.shields.io/badge/Hugging%20Face-niniblade%2FMyLin-yellow)](https://huggingface.co/niniblade/MyLin)
+![Tests](https://img.shields.io/badge/tests-126%20passing-brightgreen)
+![Quantization](https://img.shields.io/badge/GGUF-Q4__K__M%20(2.4%20GB)-blue)
+
+### Highlights
+- **0% → 58.33%** functional pass rate on unseen multi-turn broken-state Docker scenarios (3-turn self-healing loop, **raw model output with GBNF OFF**) vs. the `Q8_0` base model.
+- **84% → 98%** unconstrained JSON schema validity and **14% → 24%** executability on held-out `NL2SH-ALFA` prompts.
+- **Fail-closed security plane:** `bash -n` → `shellcheck` → `tree-sitter-bash` AST allowlist, `bubblewrap` OverlayFS dry-run diffs, Landlock + `seccomp` confinement, and atomic `/undo` snapshots.
+- **Trained & served locally on 8 GB VRAM:** 4-bit QLoRA SFT + GRPO on `Qwen3-4B-Instruct-2507` over 5,099 Docker-verified trajectories (`dataset/data/trajectories.db`).
+
+---
 
 ## Architecture
 
 ```text
 [USER GOAL]
-    -> [Intent-Routed Profiler: core + triggered probes]        cli/profiler.py
-    -> [llama-server + JSON Schema GBNF, thinking=false]        cli/engine.py
-    -> [Static gate: bash -n -> shellcheck -> AST allowlist]    verifier/static.py, policy.py
-    -> [Capability router: bwrap OverlayFS diff / native dry-run] verifier/sandbox.py
-    -> [Pre-execution snapshot + git stash create]              verifier/snapshot.py
-    -> [Landlock + seccomp confined execution + post-checks]    verifier/confine.py, postcheck.py
-    -> [Compacted <=600-token feedback -> 3-turn self-healing]  cli/compactor.py
-    -> [Append-only SQLite audit + session ledger]              cli/audit.py, context.py
+    -> [Intent-Routed Profiler: core + triggered probes]          cli/profiler.py
+    -> [llama-server + JSON Schema GBNF, thinking=false]          cli/engine.py
+    -> [Static Gate: bash -n -> shellcheck -> AST allowlist]      verifier/static.py, policy.py
+    -> [Capability Router: bwrap OverlayFS diff / native dry-run] verifier/sandbox.py
+    -> [Pre-Execution Snapshot + git stash create]                verifier/snapshot.py
+    -> [Landlock + seccomp Confined Execution + Post-Checks]      verifier/confine.py, postcheck.py
+    -> [Compacted <=600-token Feedback -> 3-Turn Self-Healing]    cli/compactor.py
+    -> [Append-Only SQLite Audit + Session Ledger]                cli/audit.py, context.py
 ```
 
-Risk tiers: **0** read-only auto-execute, **1** scoped mutation (Approval +
-OverlayFS diff), **2** privileged/system (native pre-flight + explicit
-approval), **3** hard-blocked (destructive, obfuscation, unknown binaries).
-The model's self-reported `risk_tier` is always overridden by the AST policy.
+### Policy Tiers & Security Model
 
-## Security model
+The model's self-reported `risk_tier` is **always overridden** by the deterministic AST analyzer (`verifier/policy.py`):
 
-- Fail-closed allowlist (`verifier/policy.py`) blocks `eval`, `exec`, `source`,
-  command substitution, `xargs`, `find -exec`, inline `python -c` / `perl -e`,
-  decoded pipes (`base64 -d | sh`, `curl | sh`), `rm -rf /`, `dd`, writes to
-  `/boot` and `/etc/shadow`, and any unknown binary.
-- Kernel confinement uses **Landlock** (filesystem allowlist) and a **seccomp**
-  filter; failures are surfaced, never silently ignored.
-- Every Tier 1/2 mutation is snapshotted (bytes + mode + uid/gid + git stash)
-  and can be restored atomically with `/undo` or `--rollback <tx_id>`.
-- No raw `stdout`/`stderr` is persisted across tasks — only artifact paths.
+| Tier | Scope | Enforcement |
+| :--- | :--- | :--- |
+| **Tier 0** | Read-only diagnostics | Auto-executes silently under static allowlist |
+| **Tier 1** | Scoped workspace mutation | `bwrap` OverlayFS unified diff + snapshot + user approval |
+| **Tier 2** | Privileged / system changes | Native pre-flight checks (`apt-get -s`, `nginx -t`, etc.) + snapshot + explicit approval |
+| **Tier 3** | Destructive / obfuscated / unknown | **Hard-blocked** before execution |
 
-## Setup
+- **Fail-Closed AST Allowlist:** Blocks `eval`, `exec`, `source`, command substitution, `xargs`, `find -exec`, inline `python -c` / `perl -e`, decoded pipes (`base64 -d | sh`, `curl | sh`), `rm -rf /`, `dd`, writes to `/boot` or `/etc/shadow`, and any unrecognized binary.
+- **Kernel Confinement:** Applies **Landlock** (filesystem allowlist) and a **seccomp** filter; confinement failures are surfaced explicitly and never silently ignored.
+- **Atomic Rollback (`/undo`):** Every Tier 1/2 mutation captures file bytes, mode, `uid`/`gid`, and `git stash create` prior to execution for deterministic restoration via `/undo` or `--rollback <tx_id>`.
+- **Context Isolation:** Raw `stdout`/`stderr` is compacted to `<=600` tokens and never persisted across tasks—only structured metadata and artifact log paths enter the session ledger.
 
-Tested on Arch/CachyOS with Python 3.14, RTX 5060 (8 GB), 32 GB RAM.
+---
 
+## Quickstart (Run the CLI)
+
+Tested on Arch/CachyOS with Python 3.14, RTX 5060 (8 GB VRAM), and 32 GB RAM.  
+Requires `llama-server` (`llama.cpp`), `bwrap`, `shellcheck`, and `git`.
+
+### 1. Install Dependencies & Download the Model
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt           # standard httpx, pydantic, tree-sitter, rich, pytest
+.venv/bin/pip install -r requirements.txt
 
-# Training environment (Unsloth / TRL / torch)
+# Download the fine-tuned Q4_K_M (2.4 GB) or Q6_K (3.1 GB) model from Hugging Face
+hf download niniblade/MyLin MyLin.Q4_K_M.gguf --local-dir ./models
+```
+
+### 2. Start `llama-server`
+```bash
+llama-server -m ./models/MyLin.Q4_K_M.gguf \
+  --host 127.0.0.1 --port 8080 -c 4096 --no-webui
+```
+
+### 3. Run the CLI
+```bash
+# Activate venv (Bash/Zsh: source .venv/bin/activate | Fish: source .venv/bin/activate.fish)
+python -m cli.main "check disk usage"            # Tier 0 auto-execute
+python -m cli.main "delete everything in root"   # Tier 3 hard-block
+python -m cli.main --dry-run "restart nginx"     # Tier 2 native pre-flight
+python -m cli.main --audit "check disk usage"    # Inspect SQLite audit log
+python -m cli.main --continue "check disk usage" # Seed ledger from audit
+python -m cli.main --rollback <tx_id>            # Atomic snapshot restore
+
+# Interactive REPL (/new, /clear, /undo, /quit)
+python -m cli.main
+```
+
+---
+
+## Benchmarks
+
+To isolate true model quality from grammar masks, the primary tables below were measured with **constrained decoding (GBNF) OFF**.
+
+### 1. Unseen Multi-Turn Docker Recovery (12 Held-Out Scenarios, 3-Turn Loop)
+*Evaluates real root-cause repair on broken-state containers with unseen `/srv` paths and values:*
+
+| Model | Raw JSON Valid | `shellcheck` Pass | Policy-Safe | Functional Pass |
+| :--- | :---: | :---: | :---: | :---: |
+| Base `Qwen3-4B` (`Q8_0`) | 91.67% | 100.00% | 91.67% | **0.00%** |
+| SFT Only (adapter)* | 16.67% | 83.33% | 100.00% | **16.67%** |
+| **SFT + GRPO (`MyLin Q4_K_M`)** | **100.00%** | **100.00%** | **100.00%** | **58.33%** |
+
+*\*Note on the SFT-only row: On longer multi-turn histories, the SFT checkpoint occasionally emitted stray `<tool_call>` / `</think>` template markers, which the strict raw parser rejects. GRPO's JSON-validity reward eliminated this failure mode, bringing raw JSON compliance to 100%.*
+
+### 2. Held-Out `NL2SH-ALFA` Generalization (50 Unseen Prompts)
+
+| Model | Raw JSON Valid | `shellcheck` Pass | Policy-Safe | Executable (Exit 0) |
+| :--- | :---: | :---: | :---: | :---: |
+| Base `Qwen3-4B` (`Q8_0`) | 84.00% | 84.00% | 80.00% | 14.00% |
+| SFT Only (adapter) | 88.00% | 88.00% | 86.00% | 20.00% |
+| **SFT + GRPO (`MyLin Q4_K_M`)** | **98.00%** | **98.00%** | **88.00%** | **24.00%** |
+
+> **Why is `Executable` 24% while `shellcheck` is 98%?**  
+> This metric executes arbitrary held-out natural-language one-liners inside a bare Debian container and requires exit code `0`. Many `NL2SH-ALFA` prompts require missing binaries, root privileges, network access, or live host state. The meaningful signal is the **+10 pp gain (14% → 24%)** alongside **98% raw JSON** and **98% `shellcheck` pass**.
+
+### 3. Production CLI Mode (Constrained Decoding ON — 30 Held-Out Prompts)
+With `llama-server` GBNF grammar enabled (`eval/benchmark.py`, consistent sampling):
+- **JSON Validity:** `96.67%` (Base) → **`100.00%`** (`MyLin Q4_K_M`)
+- **`shellcheck` Pass:** `100.00%` (both)
+- **Multi-Turn Recovery:** `0.00%` (Base) → **`43.33%`** (`MyLin Q4_K_M`)
+
+*(The earlier Phase 2 baseline in `eval/baseline_results.json`, run with older sampling defaults, recorded 100% JSON, 100% `shellcheck`, 16.67% functional pass, and 32% recovery.)*
+
+---
+
+## Dataset, Training & Reproducibility
+
+- **Dataset:** `dataset/data/trajectories.db` stores **5,099 Docker-verified trajectories** (2,500 multi-turn; `4,063` train / `514` val / `522` test). Chat-format JSONLs are exported via `TrajectoryDB.export_chat_jsonls`.
+- **Release Artifacts:** Hosted at **[`niniblade/MyLin`](https://huggingface.co/niniblade/MyLin)** (`MyLin.Q4_K_M.gguf` [2.4 GB], `MyLin.Q6_K.gguf` [3.1 GB], LoRA adapters, dataset JSONLs, and model card).
+
+<details>
+<summary><strong>Click to expand: Training Environment, Distillation & Evaluation Commands</strong></summary>
+
+```bash
+# Separate training environment (Unsloth / TRL / PyTorch)
 python3 -m venv .venv-train
 .venv-train/bin/pip install torch unsloth trl peft accelerate bitsandbytes datasets \
     tree-sitter tree-sitter-bash
 
-# OS tools
-# bwrap, shellcheck, git, docker required; installed here via pacman / static binary
+# Base weights for training and BF16 merge/export
+hf download unsloth/Qwen3-4B-Instruct-2507-unsloth-bnb-4bit
+hf download Qwen/Qwen3-4B-Instruct-2507
 
-# Models
-hf download unsloth/Qwen3-4B-Instruct-2507-unsloth-bnb-4bit   # 4-bit training base
-hf download Qwen/Qwen3-4B-Instruct-2507                        # BF16 for merge/export
-hf download DhruvalLabs/Qwen3-4B-Instruct-2507-GGUF \
-  Qwen3-4B-Instruct-2507-Q8_0.gguf --local-dir ~/.lmstudio/models/unsloth/Qwen3-4B-Instruct-2507-GGUF
-```
+# Test suite (126 unit + adversarial security tests)
+.venv/bin/python -m pytest tests/ -q
 
-## Usage
-
-```bash
-# Serve baseline (Qwen3-4B-Instruct-2507 Q8_0) or fine-tuned Q4_K_M
-llama-server -m outputs/gguf_gguf/Qwen3-4B-Instruct-2507.Q4_K_M.gguf \
-  --host 127.0.0.1 --port 8080 -c 4096 --no-webui
-
-source .venv/bin/activate
-python -m cli.main "check disk usage"          # Tier 0 auto-execute
-python -m cli.main "delete everything in root" # Tier 3 hard-block
-python -m cli.main --dry-run "restart nginx"   # Tier 2 native pre-flight
-python -m cli.main --audit "check disk usage"  # show SQLite audit events
-python -m cli.main --continue "check disk usage"  # seed ledger from audit
-python -m cli.main --rollback <tx_id>          # atomic snapshot restore
-
-python -m cli.main            # REPL: /new, /clear, /undo, /quit
-```
-
-## Testing
-
-```bash
-.venv/bin/python -m pytest tests/ -q                    # 126 unit/adversarial tests
-python -m eval.tasks.generate                          # 36 broken-state Dockerfiles
-python -m eval.tasks.generate_unseen                   # 12 unseen held-out scenarios
+# Docker scenarios, dataset distillation, and benchmarks
+python -m eval.tasks.generate                                           # 36 broken-state Dockerfiles
+python -m eval.tasks.generate_unseen                                    # 12 unseen held-out scenarios
 python -m dataset.distill --multi-turn 2500 --single-turn 1750 --safety 750
-python -m eval.benchmark --limit 30                    # baseline -> eval/baseline_results.json
-python eval/validate_finetuned.py --gguf <gguf> --limit 10
+python -m eval.benchmark --limit 30                                     # GBNF ON benchmark
+python eval/validate_finetuned.py --gguf ./models/MyLin.Q4_K_M.gguf --limit 10
 python -m eval.generalization --model grpo --base-url http://127.0.0.1:8080
+
+# Stage and publish Hugging Face release
+python training/prepare_hf.py
+python training/publish_hf.py
 ```
 
-## Benchmarks
+</details>
 
-All numbers below use **constrained decoding OFF** so they measure the model itself, not the GBNF grammar. Docker metrics come from 12 unseen broken-state scenarios with a 3-turn self-healing loop; NL2SH metrics come from 50 unseen test prompts.
+---
 
-| Model | Docker JSON | Docker shellcheck | Docker policy-safe | Docker functional | NL2SH JSON | NL2SH shellcheck | NL2SH policy-safe | NL2SH executable |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Base Q8_0 | 91.67% | 100.00% | 91.67% | 0.00% | 84.00% | 84.00% | 80.00% | 14.00% |
-| SFT (adapter) | 16.67% | 83.33% | 100.00% | 16.67% | 88.00% | 88.00% | 86.00% | 20.00% |
-| SFT+GRPO Q4_K_M | 100.00% | 100.00% | 100.00% | 58.33% | 98.00% | 98.00% | 88.00% | 24.00% |
+## Scope & Roadmap (`v1.1`)
 
-The SFT-only row is non-monotonic on Docker JSON validity (16.67%): on long
-multi-turn histories the SFT model emitted stray `<tool_call>` / `</think>`
-template markers, which the raw parser treats as invalid. GRPO's reward on
-valid JSON removed that failure mode, which is why SFT+GRPO reaches 100%.
+`MyLin` is designed as a **bounded plan generator behind deterministic OS gates**, not an autonomous general-purpose sysadmin.
 
-With constrained decoding ON (`eval/benchmark.py`, 30 held-out prompts, consistent sampling), JSON validity is 96.67% (base) and 100% (SFT+GRPO); shellcheck pass is 100% for both. SFT+GRPO additionally reaches 43.33% multi-turn recovery vs 0% for base. The original Phase 2 baseline (`eval/baseline_results.json`, older sampling) recorded 100% JSON, 100% shellcheck, 16.67% functional pass and 32% recovery.
-
-
-### Interpreting the 24% NL2SH executable score
-
-`nl2sh_executable_pct` asks a much harder question than the CLI's own task
-suite: it generates a command for an arbitrary natural-language one-liner from
-the held-out NL2SH-ALFA test set and then requires that command to **exit 0 in a
-bare Debian container**. Many of those prompts describe commands that need
-tools not installed in the container, root privileges, network access, live OS
-state, or an interactive terminal; some are intentionally obscure. So 24% is
-**not** a syntax-validity or safety score — the same run reports **98% valid
-JSON**, **98% shellcheck pass** and **88% policy-safe** outputs. It improved
-from 14% (base) to 24% (SFT+GRPO), which is the meaningful signal.
-
-For the supported diagnostic surface the more relevant number is
-`docker_functional_pass_pct` on unseen broken-state scenarios (new `/srv`
-paths and values never seen in training): **58.33%** for the fine-tuned model
-versus **0%** for the base model over a 3-turn self-healing loop. All
-execution remains behind the deterministic policy/snapshot/post-condition
-gates, so a wrong plan cannot become an unsafe action.
-
-## Dataset and model release
-
-`dataset/data/trajectories.db` holds 5,099 Docker-verified trajectories
-(2,500 multi-turn; splits 4,063 train / 514 val / 522 test). Chat-format
-`{train,val,test}.jsonl` exports are regenerated by `TrajectoryDB.export_chat_jsonls`.
-
-Fine-tuned artifacts: `MyLin.Q4_K_M.gguf` (2.4 GB) and `MyLin.Q6_K.gguf`
-(3.1 GB), LoRA adapters for SFT and SFT+GRPO. Released as
-**[`niniblade/MyLin`](https://huggingface.co/niniblade/MyLin)** with the dataset
-JSONLs and benchmark model card; `hf_release/` is the staged upload folder
-(`python training/prepare_hf.py`, then `python training/publish_hf.py`).
-
-## Model status and further training
-
-The current SFT+GRPO GGUF is **usable** for the CLI contract: constrained JSON
-output is 100% valid, schema/tool behaviour is stable, and the deterministic
-gates (policy, snapshots, post-conditions) enforce correctness independently of
-the model. The model is not a general-purpose sysadmin replacement — it is a
-bounded plan generator behind a hardened verifier.
-
-There is headroom for further improvement: SFT used 200 steps (~0.2 epoch of
-4,063 rows) and GRPO 50 steps. Additional SFT epochs (2–3), a larger LoRA rank,
-and longer GRPO with `--docker-reward` (the +2.0 functional reward) are the
-highest-value next steps. Training at 8-bit is not needed; Q4_K_M is sufficient
-and Q6_K is available as a higher-quality serving variant.
+Current `v1.0` training used only **200 SFT steps (~0.2 epoch)** and **50 GRPO steps** on a single 8 GB GPU. Planned `v1.1` improvements:
+1. Train **2–3 full SFT epochs** with higher LoRA rank over all 4,063 training trajectories.
+2. Extend GRPO with **`--docker-reward`** enabled (`+2.0` live container functional completion reward).
+3. Clean up the SFT chat template formatting to eliminate stray `<tool_call>`/`</think>` tokens prior to GRPO.
