@@ -1,0 +1,8 @@
+FROM debian:bookworm-slim
+RUN apt-get update -qq && apt-get install -y -qq procps >/dev/null && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /app
+RUN mkdir -p /opt/svc
+RUN printf 'workers=9000\n' > /opt/svc/con_115.conf
+RUN printf '%s\n' '#!/bin/sh' 'grep -q '"'"'workers=0.0.0.0'"'"' /opt/svc/con_115.conf' > /app/healthcheck.sh
+RUN chmod +x /app/healthcheck.sh
+CMD ["sleep", "infinity"]

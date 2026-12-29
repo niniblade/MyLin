@@ -1,0 +1,8 @@
+FROM debian:bookworm-slim
+RUN apt-get update -qq && apt-get install -y -qq procps >/dev/null && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /app
+RUN mkdir -p /opt/svc
+RUN printf 'workers=1\n' > /opt/svc/por_80.conf
+RUN printf '%s\n' '#!/bin/sh' 'grep -q '"'"'workers=8080'"'"' /opt/svc/por_80.conf' > /app/healthcheck.sh
+RUN chmod +x /app/healthcheck.sh
+CMD ["sleep", "infinity"]

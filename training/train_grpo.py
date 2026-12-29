@@ -37,6 +37,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-prompt-length", type=int, default=768)
     parser.add_argument("--max-completion-length", type=int, default=256)
     parser.add_argument("--docker-reward", action="store_true")
+    parser.add_argument("--fix-only", action="store_true",
+                        help="train GRPO on single-turn fix prompts so Docker reward can fire")
     return parser.parse_args()
 
 
@@ -116,6 +118,7 @@ def make_docker_reward():
     from dataset.docker_verify import DockerVerifier
 
     verifier = DockerVerifier()
+    cache: dict[tuple[str, tuple[str, ...]], bool] = {}
 
     def reward_docker(completions, task_id=None, category=None, **kwargs) -> list[float]:
         tasks = task_id or [""] * len(completions)
@@ -129,7 +132,10 @@ def make_docker_reward():
             if decision.blocked:
                 rewards.append(0.0)
                 continue
-            rewards.append(2.0 if verifier.verify(task, out.commands).ok else 0.0)
+            key = (task, tuple(out.commands))
+            if key not in cache:
+                cache[key] = verifier.verify(task, out.commands).ok
+            rewards.append(2.0 if cache[key] else 0.0)
         return rewards
 
     return reward_docker
@@ -146,6 +152,8 @@ def main() -> None:
         model = PeftModel.from_pretrained(model, str(args.adapter), is_trainable=True)
 
     dataset = load_dataset("json", data_files={"train": str(args.data)}, split="train")
+    if args.fix_only and "category" in dataset.column_names:
+        dataset = dataset.filter(lambda row: row["category"] == "single_turn_fix")
     if "messages" in dataset.column_names:
         keep = [c for c in dataset.column_names if c in ("category", "task_id")]
         drop = [c for c in dataset.column_names if c not in keep]

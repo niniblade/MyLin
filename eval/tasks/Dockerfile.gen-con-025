@@ -1,0 +1,8 @@
+FROM debian:bookworm-slim
+RUN apt-get update -qq && apt-get install -y -qq procps >/dev/null && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /app
+RUN mkdir -p /home/deploy
+RUN printf 'timeout=9000\n' > /home/deploy/con_25.conf
+RUN printf '%s\n' '#!/bin/sh' 'grep -q '"'"'timeout=8080'"'"' /home/deploy/con_25.conf' > /app/healthcheck.sh
+RUN chmod +x /app/healthcheck.sh
+CMD ["sleep", "infinity"]

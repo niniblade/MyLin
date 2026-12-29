@@ -23,6 +23,8 @@ DATA = Path(__file__).parent.parent / "dataset" / "data" / "train.jsonl"
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="SFT the verified trajectory set")
     parser.add_argument("--model", default=MODEL)
+    parser.add_argument("--init-adapter", type=Path, default=None,
+                        help="continue training an existing LoRA adapter")
     parser.add_argument("--data", type=Path, default=DATA)
     parser.add_argument("--output", type=Path, default=Path("outputs/sft_adapter"))
     parser.add_argument("--max-seq-length", type=int, default=2048)
@@ -48,20 +50,25 @@ def main() -> None:
         dtype=None,
         load_in_4bit=True,
     )
-    model = FastLanguageModel.get_peft_model(
-        model,
-        r=args.r,
-        lora_alpha=args.alpha,
-        lora_dropout=args.dropout,
-        target_modules=[
-            "q_proj", "k_proj", "v_proj", "o_proj",
-            "gate_proj", "up_proj", "down_proj",
-        ],
-        bias="none",
-        use_gradient_checkpointing="unsloth",
-        random_state=3407,
-        use_rslora=False,
-    )
+    if args.init_adapter is not None:
+        from peft import PeftModel
+
+        model = PeftModel.from_pretrained(model, str(args.init_adapter), is_trainable=True)
+    else:
+        model = FastLanguageModel.get_peft_model(
+            model,
+            r=args.r,
+            lora_alpha=args.alpha,
+            lora_dropout=args.dropout,
+            target_modules=[
+                "q_proj", "k_proj", "v_proj", "o_proj",
+                "gate_proj", "up_proj", "down_proj",
+            ],
+            bias="none",
+            use_gradient_checkpointing="unsloth",
+            random_state=3407,
+            use_rslora=False,
+        )
 
     dataset = load_dataset("json", data_files={"train": str(args.data)}, split="train")
     config_kwargs = dict(
