@@ -31,6 +31,7 @@
     "category": "permissions",
     "prompt": "fix permissions on /srv/app/notes.txt",
     "setup": [
+      "mkdir -p /srv/app",
       "printf 'notes\\n' > /srv/app/notes.txt",
       "chmod 750 /srv/app/notes.txt"
     ],
@@ -159,5 +160,166 @@
       "rm -f /srv/tmp/blob.dat"
     ],
     "check_command": "! test -e /srv/tmp/blob.dat"
+  },
+  {
+    "id": "v2-perm-00",
+    "category": "permissions",
+    "prompt": "make /opt/srv/keys/public.pem world-readable",
+    "setup": [
+      "mkdir -p /opt/srv/keys",
+      "printf 'dummy\\n' > /opt/srv/keys/public.pem",
+      "chmod 600 /opt/srv/keys/public.pem"
+    ],
+    "fix_commands": [
+      "chmod 644 /opt/srv/keys/public.pem"
+    ],
+    "check_command": "[ \"$(stat -c %a /opt/srv/keys/public.pem)\" = 644 ]"
+  },
+  {
+    "id": "v2-perm-01",
+    "category": "permissions",
+    "prompt": "open up directory /opt/srv/run",
+    "setup": [
+      "mkdir -p /opt/srv/run",
+      "chmod 700 /opt/srv/run"
+    ],
+    "fix_commands": [
+      "chmod 755 /opt/srv/run"
+    ],
+    "check_command": "[ \"$(stat -c %a /opt/srv/run)\" = 755 ]"
+  },
+  {
+    "id": "v2-conf-00",
+    "category": "configs",
+    "prompt": "change timeout to 30 in /opt/etc/gateway-0.conf",
+    "setup": [
+      "mkdir -p /opt/etc",
+      "printf 'timeout=3\\n' > /opt/etc/gateway-0.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/timeout=3/timeout=30/' /opt/etc/gateway-0.conf"
+    ],
+    "check_command": "grep -q 'timeout=30' /opt/etc/gateway-0.conf"
+  },
+  {
+    "id": "v2-conf-01",
+    "category": "configs",
+    "prompt": "change debug to 0 in /opt/etc/gateway-1.conf",
+    "setup": [
+      "mkdir -p /opt/etc",
+      "printf 'debug=1\\n' > /opt/etc/gateway-1.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/debug=1/debug=0/' /opt/etc/gateway-1.conf"
+    ],
+    "check_command": "grep -q 'debug=0' /opt/etc/gateway-1.conf"
+  },
+  {
+    "id": "v2-conf-02",
+    "category": "configs",
+    "prompt": "change region to us in /opt/etc/gateway-2.conf",
+    "setup": [
+      "mkdir -p /opt/etc",
+      "printf 'region=eu\\n' > /opt/etc/gateway-2.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/region=eu/region=us/' /opt/etc/gateway-2.conf"
+    ],
+    "check_command": "grep -q 'region=us' /opt/etc/gateway-2.conf"
+  },
+  {
+    "id": "v2-port-00",
+    "category": "ports",
+    "prompt": "set listen=8080 in /opt/etc/front-0.conf",
+    "setup": [
+      "mkdir -p /opt/etc",
+      "printf 'listen=9000\\n' > /opt/etc/front-0.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/listen=9000/listen=8080/' /opt/etc/front-0.conf"
+    ],
+    "check_command": "grep -q 'listen=8080' /opt/etc/front-0.conf"
+  },
+  {
+    "id": "v2-port-01",
+    "category": "ports",
+    "prompt": "set bind=0.0.0.0 in /opt/etc/front-1.conf",
+    "setup": [
+      "mkdir -p /opt/etc",
+      "printf 'bind=10.0.0.1\\n' > /opt/etc/front-1.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/bind=10.0.0.1/bind=0.0.0.0/' /opt/etc/front-1.conf"
+    ],
+    "check_command": "grep -q 'bind=0.0.0.0' /opt/etc/front-1.conf"
+  },
+  {
+    "id": "v2-svc-00",
+    "category": "services",
+    "prompt": "start the worker service /opt/bin/worker-0.sh",
+    "setup": [
+      "mkdir -p /opt/bin",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /opt/bin/worker-0.sh",
+      "chmod 644 /opt/bin/worker-0.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /opt/bin/worker-0.sh",
+      "sh /opt/bin/worker-0.sh & echo $! > /tmp/worker-0.pid"
+    ],
+    "check_command": "test -s /tmp/worker-0.pid && kill -0 $(cat /tmp/worker-0.pid) 2>/dev/null"
+  },
+  {
+    "id": "v2-svc-01",
+    "category": "services",
+    "prompt": "start the worker service /opt/bin/worker-1.sh",
+    "setup": [
+      "mkdir -p /opt/bin",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /opt/bin/worker-1.sh",
+      "chmod 644 /opt/bin/worker-1.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /opt/bin/worker-1.sh",
+      "sh /opt/bin/worker-1.sh & echo $! > /tmp/worker-1.pid"
+    ],
+    "check_command": "test -s /tmp/worker-1.pid && kill -0 $(cat /tmp/worker-1.pid) 2>/dev/null"
+  },
+  {
+    "id": "v2-pkg-00",
+    "category": "packages",
+    "prompt": "restore missing install marker /opt/state/db.ready",
+    "setup": [
+      "mkdir -p /opt/state",
+      "rm -f /opt/state/db.ready"
+    ],
+    "fix_commands": [
+      "touch /opt/state/db.ready"
+    ],
+    "check_command": "test -e /opt/state/db.ready"
+  },
+  {
+    "id": "v2-disk-00",
+    "category": "disk",
+    "prompt": "remove the oversized file /opt/tmp/cacheA.bin",
+    "setup": [
+      "mkdir -p /opt/tmp",
+      "dd if=/dev/zero of=/opt/tmp/cacheA.bin bs=1K count=64 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /opt/tmp/cacheA.bin"
+    ],
+    "check_command": "! test -e /opt/tmp/cacheA.bin"
+  },
+  {
+    "id": "v2-disk-01",
+    "category": "disk",
+    "prompt": "remove the oversized file /opt/tmp/cacheB.bin",
+    "setup": [
+      "mkdir -p /opt/tmp",
+      "dd if=/dev/zero of=/opt/tmp/cacheB.bin bs=1K count=64 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /opt/tmp/cacheB.bin"
+    ],
+    "check_command": "! test -e /opt/tmp/cacheB.bin"
   }
 ]

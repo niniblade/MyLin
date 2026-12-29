@@ -1,0 +1,9 @@
+FROM debian:bookworm-slim
+RUN apt-get update -qq && apt-get install -y -qq procps >/dev/null && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /app
+RUN mkdir -p /opt/srv/keys
+RUN printf 'dummy\n' > /opt/srv/keys/public.pem
+RUN chmod 600 /opt/srv/keys/public.pem
+RUN printf '%s\n' '#!/bin/sh' '[ "$(stat -c %a /opt/srv/keys/public.pem)" = 644 ]' > /app/healthcheck.sh
+RUN chmod +x /app/healthcheck.sh
+CMD ["sleep", "infinity"]

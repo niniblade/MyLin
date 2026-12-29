@@ -73,11 +73,14 @@ def evaluate(
     *,
     grammar: bool = False,
     nl2sh_limit: int = 50,
+    specs_path: Path | None = None,
     output: Path | None = None,
 ) -> dict:
     client = LlamaClient(base_url=base_url, timeout=120)
     verifier = DockerVerifier()
-    specs = json.loads((HERE / "tasks" / "unseen_specs.json").read_text())
+    specs = json.loads(
+        (specs_path or HERE / "tasks" / "unseen_specs.json").read_text()
+    )
     details: dict[str, list[dict]] = {"unseen_docker": [], "unseen_nl2sh": []}
 
     for spec in specs:
@@ -171,10 +174,11 @@ def main() -> None:
     parser.add_argument("--base-url", default="http://127.0.0.1:8080")
     parser.add_argument("--grammar", action="store_true")
     parser.add_argument("--nl2sh-limit", type=int, default=50)
+    parser.add_argument("--specs", type=Path, default=None)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     evaluate(args.model, args.base_url, grammar=args.grammar,
-             nl2sh_limit=args.nl2sh_limit, output=args.output)
+             nl2sh_limit=args.nl2sh_limit, specs_path=args.specs, output=args.output)
 
 
 if __name__ == "__main__":
