@@ -168,7 +168,7 @@ def generate(*, count: int = 120, variants: int = 8, out_db=None) -> dict:
         ).model_dump_json()
 
         for v in range(variants):
-            goal = f"{PHRASINGS[v % len(PHRASINGS)]}{spec['prompt']} [variant {v}]"
+            goal = f"{PHRASINGS[v % len(PHRASINGS)]}{spec['prompt']} [diagnose {v}]"
             profile = profiler.build_profile(goal, runner=lambda c, t: "n/a")
             if db.insert(
                 prompt=goal,
@@ -186,7 +186,7 @@ def generate(*, count: int = 120, variants: int = 8, out_db=None) -> dict:
 
             # Single-turn fix prompt: GRPO can emit the patch directly and earn
             # the +2.0 Docker reward on a real container health check.
-            fix_goal = f"{spec['prompt']} [fix {v}]"
+            fix_goal = f"Fix directly: {spec['prompt']} [fix {v}]"
             fix_profile = profiler.build_profile(fix_goal, runner=lambda c, t: "n/a")
             if db.insert(
                 prompt=fix_goal,

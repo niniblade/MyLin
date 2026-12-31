@@ -1,0 +1,8 @@
+FROM debian:bookworm-slim
+RUN apt-get update -qq && apt-get install -y -qq procps >/dev/null && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /app
+RUN mkdir -p /srv/node
+RUN dd if=/dev/zero of=/srv/node/bigfile_167.bin bs=1K count=48 2>/dev/null
+RUN printf '%s\n' '#!/bin/sh' '! test -e /srv/node/bigfile_167.bin' > /app/healthcheck.sh
+RUN chmod +x /app/healthcheck.sh
+CMD ["sleep", "infinity"]

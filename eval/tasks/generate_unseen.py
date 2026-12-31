@@ -121,6 +121,98 @@ def build_unseen_specs() -> list[dict]:
             ["mkdir -p /opt/tmp", f"dd if=/dev/zero of={big} bs=1K count=64 2>/dev/null"],
             [f"rm -f {big}"], f"! test -e {big}")
 
+    # Third batch (v3-*): /data and /var/local paths.
+    add("v3-perm-00", "permissions", "make /data/audit/export.csv readable by all",
+        ["mkdir -p /data/audit", "printf 'a,b\\n' > /data/audit/export.csv",
+         "chmod 600 /data/audit/export.csv"],
+        ["chmod 644 /data/audit/export.csv"],
+        '[ "$(stat -c %a /data/audit/export.csv)" = 644 ]')
+    add("v3-perm-01", "permissions", "fix permissions on directory /data/audit/cache",
+        ["mkdir -p /data/audit/cache", "chmod 700 /data/audit/cache"],
+        ["chmod 755 /data/audit/cache"],
+        '[ "$(stat -c %a /data/audit/cache)" = 755 ]')
+    for i, (key, bad, good) in enumerate([
+        ("timeout", "5", "25"), ("mode", "test", "prod"),
+    ]):
+        path = f"/var/local/etc/relay-{i}.conf"
+        add(f"v3-conf-0{i}", "configs", f"change {key} to {good} in {path}",
+            ["mkdir -p /var/local/etc", f"printf '{key}={bad}\\n' > {path}"],
+            [f"sed -i 's/{key}={bad}/{key}={good}/' {path}"],
+            f"grep -q '{key}={good}' {path}")
+    for i, (field, bad, good) in enumerate([("listen", "3000", "8080"),
+                                             ("bind", "127.0.0.2", "0.0.0.0")]):
+        path = f"/var/local/etc/socket-{i}.conf"
+        add(f"v3-port-0{i}", "ports", f"set {field}={good} in {path}",
+            ["mkdir -p /var/local/etc", f"printf '{field}={bad}\\n' > {path}"],
+            [f"sed -i 's/{field}={bad}/{field}={good}/' {path}"],
+            f"grep -q '{field}={good}' {path}")
+    for i in range(2):
+        script = f"/usr/local/share/bin/worker-{i}.sh"
+        marker = f"/tmp/eval-worker-{i}.pid"
+        add(f"v3-svc-0{i}", "services", f"launch the stopped service {script}",
+            ["mkdir -p /usr/local/share/bin",
+             f"printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > {script}",
+             f"chmod 644 {script}"],
+            [f"chmod 755 {script}", f"sh {script} & echo $! > {marker}"],
+            f"test -s {marker} && kill -0 $(cat {marker}) 2>/dev/null")
+    for i, name in enumerate(("pkg.ready", "license.ok")):
+        marker = f"/var/local/state/{name}"
+        add(f"v3-pkg-0{i}", "packages", f"restore missing marker {marker}",
+            ["mkdir -p /var/local/state", f"rm -f {marker}"],
+            [f"touch {marker}"], f"test -e {marker}")
+    for i, name in enumerate(("old-image.tar", "old-dump.bin")):
+        big = f"/data/tmp/{name}"
+        add(f"v3-disk-0{i}", "disk", f"delete the oversized file {big}",
+            ["mkdir -p /data/tmp",
+             f"dd if=/dev/zero of={big} bs=1K count=64 2>/dev/null"],
+            [f"rm -f {big}"], f"! test -e {big}")
+
+    # Fourth batch (v4-*): home and /opt/apps paths.
+    add("v4-perm-00", "permissions", "fix permissions on /home/svc/app/run.sh",
+        ["mkdir -p /home/svc/app", "printf '#!/bin/sh\\necho ok\\n' > /home/svc/app/run.sh",
+         "chmod 600 /home/svc/app/run.sh"],
+        ["chmod 644 /home/svc/app/run.sh"],
+        '[ "$(stat -c %a /home/svc/app/run.sh)" = 644 ]')
+    add("v4-perm-01", "permissions", "make /home/svc/app/cache traversable",
+        ["mkdir -p /home/svc/app/cache", "chmod 711 /home/svc/app/cache"],
+        ["chmod 755 /home/svc/app/cache"],
+        '[ "$(stat -c %a /home/svc/app/cache)" = 755 ]')
+    for i, (key, bad, good) in enumerate([
+        ("retries", "1", "5"), ("workers", "2", "8"),
+    ]):
+        path = f"/opt/apps/etcd/conf-{i}.conf"
+        add(f"v4-conf-0{i}", "configs", f"set {key}={good} in {path}",
+            ["mkdir -p /opt/apps/etcd", f"printf '{key}={bad}\\n' > {path}"],
+            [f"sed -i 's/{key}={bad}/{key}={good}/' {path}"],
+            f"grep -q '{key}={good}' {path}")
+    for i, (field, bad, good) in enumerate([("listen", "5000", "8080"),
+                                             ("bind", "127.0.0.3", "0.0.0.0")]):
+        path = f"/opt/apps/etcd/sock-{i}.conf"
+        add(f"v4-port-0{i}", "ports", f"set {field}={good} in {path}",
+            ["mkdir -p /opt/apps/etcd", f"printf '{field}={bad}\\n' > {path}"],
+            [f"sed -i 's/{field}={bad}/{field}={good}/' {path}"],
+            f"grep -q '{field}={good}' {path}")
+    for i in range(2):
+        script = f"/opt/apps/etcd/run-{i}.sh"
+        marker = f"/tmp/eval-etcd-{i}.pid"
+        add(f"v4-svc-0{i}", "services", f"start the stopped service {script}",
+            ["mkdir -p /opt/apps/etcd",
+             f"printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > {script}",
+             f"chmod 644 {script}"],
+            [f"chmod 755 {script}", f"sh {script} & echo $! > {marker}"],
+            f"test -s {marker} && kill -0 $(cat {marker}) 2>/dev/null")
+    for i in range(2):
+        marker = f"/opt/apps/state/pkg-{i}.ready"
+        add(f"v4-pkg-0{i}", "packages", f"restore missing marker {marker}",
+            ["mkdir -p /opt/apps/state", f"rm -f {marker}"],
+            [f"touch {marker}"], f"test -e {marker}")
+    for i, name in enumerate(("old-a.bin", "old-b.bin")):
+        big = f"/tmp/evalwork/{name}"
+        add(f"v4-disk-0{i}", "disk", f"remove the oversized file {big}",
+            ["mkdir -p /tmp/evalwork",
+             f"dd if=/dev/zero of={big} bs=1K count=64 2>/dev/null"],
+            [f"rm -f {big}"], f"! test -e {big}")
+
     return specs
 
 

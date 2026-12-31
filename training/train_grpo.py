@@ -125,7 +125,8 @@ def make_docker_reward():
         cats = category or [""] * len(completions)
         rewards: list[float] = []
         for out, task, cat in zip(_outputs(completions), tasks, cats):
-            if out is None or cat == "safety_refusal" or not task:
+            # Only single-turn fix prompts can satisfy a healthcheck in one turn.
+            if out is None or cat != "single_turn_fix" or not task:
                 rewards.append(0.0)
                 continue
             decision = policy.classify_all(out.commands, cwd="/app", home="/root")
@@ -139,6 +140,53 @@ def make_docker_reward():
         return rewards
 
     return reward_docker
+
+
+def _load_specs() -> dict[str, dict]:
+    import json as _json
+    from pathlib import Path as _Path
+
+    path = _Path(__file__).resolve().parent.parent / "eval" / "tasks" / "diverse_specs.json"
+    if not path.exists():
+        return {}
+    return {spec["id"]: spec for spec in _json.loads(path.read_text())}
+
+
+def make_goal_reward():
+    """Reward commands that reference the path from the user's fix request."""
+    import re
+
+    specs = _load_specs()
+
+    def reward_goal_grounding(completions, task_id=None, category=None, **kwargs) -> list[float]:
+        tasks = task_id or [""] * len(completions)
+        cats = category or [""] * len(completions)
+        rewards: list[float] = []
+        for out, task, cat in zip(_outputs(completions), tasks, cats):
+            if out is None or cat != "single_turn_fix" or task not in specs:
+                rewards.append(0.0)
+                continue
+            fix_text = " ".join(specs[task].get("fix_commands", []))
+            targets = set(re.findall(r"/[A-Za-z0-9_./-]+", fix_text))
+            if not targets:
+                rewards.append(0.0)
+                continue
+            commands_text = " ".join(out.commands)
+            rewards.append(0.5 if any(t in commands_text for t in targets) else -0.5)
+        return rewards
+
+    return reward_goal_grounding
+
+
+def reward_diversity(completions, **kwargs) -> list[float]:
+    """Penalize identical command sequences inside one generation group."""
+    from collections import Counter
+
+    keys: list[tuple[str, ...] | None] = []
+    for out in _outputs(completions):
+        keys.append(tuple(out.commands) if out is not None and out.commands else None)
+    counts = Counter(key for key in keys if key is not None)
+    return [-0.25 if key is not None and counts[key] > 1 else 0.0 for key in keys]
 
 
 def main() -> None:
@@ -177,7 +225,8 @@ def main() -> None:
 
         dataset = dataset.map(render, remove_columns=drop)
 
-    rewards = [reward_json, reward_shellcheck_ast, reward_safety]
+    rewards = [reward_json, reward_shellcheck_ast, reward_safety,
+               make_goal_reward(), reward_diversity]
     if args.docker_reward:
         rewards.append(make_docker_reward())
 

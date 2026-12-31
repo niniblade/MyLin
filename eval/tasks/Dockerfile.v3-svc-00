@@ -1,0 +1,9 @@
+FROM debian:bookworm-slim
+RUN apt-get update -qq && apt-get install -y -qq procps >/dev/null && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /app
+RUN mkdir -p /usr/local/share/bin
+RUN printf '#!/bin/sh\nwhile true; do sleep 1; done\n' > /usr/local/share/bin/worker-0.sh
+RUN chmod 644 /usr/local/share/bin/worker-0.sh
+RUN printf '%s\n' '#!/bin/sh' 'test -s /tmp/eval-worker-0.pid  &&  kill -0 $(cat /tmp/eval-worker-0.pid) 2>/dev/null' > /app/healthcheck.sh
+RUN chmod +x /app/healthcheck.sh
+CMD ["sleep", "infinity"]

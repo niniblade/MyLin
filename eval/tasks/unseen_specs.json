@@ -321,5 +321,327 @@
       "rm -f /opt/tmp/cacheB.bin"
     ],
     "check_command": "! test -e /opt/tmp/cacheB.bin"
+  },
+  {
+    "id": "v3-perm-00",
+    "category": "permissions",
+    "prompt": "make /data/audit/export.csv readable by all",
+    "setup": [
+      "mkdir -p /data/audit",
+      "printf 'a,b\\n' > /data/audit/export.csv",
+      "chmod 600 /data/audit/export.csv"
+    ],
+    "fix_commands": [
+      "chmod 644 /data/audit/export.csv"
+    ],
+    "check_command": "[ \"$(stat -c %a /data/audit/export.csv)\" = 644 ]"
+  },
+  {
+    "id": "v3-perm-01",
+    "category": "permissions",
+    "prompt": "fix permissions on directory /data/audit/cache",
+    "setup": [
+      "mkdir -p /data/audit/cache",
+      "chmod 700 /data/audit/cache"
+    ],
+    "fix_commands": [
+      "chmod 755 /data/audit/cache"
+    ],
+    "check_command": "[ \"$(stat -c %a /data/audit/cache)\" = 755 ]"
+  },
+  {
+    "id": "v3-conf-00",
+    "category": "configs",
+    "prompt": "change timeout to 25 in /var/local/etc/relay-0.conf",
+    "setup": [
+      "mkdir -p /var/local/etc",
+      "printf 'timeout=5\\n' > /var/local/etc/relay-0.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/timeout=5/timeout=25/' /var/local/etc/relay-0.conf"
+    ],
+    "check_command": "grep -q 'timeout=25' /var/local/etc/relay-0.conf"
+  },
+  {
+    "id": "v3-conf-01",
+    "category": "configs",
+    "prompt": "change mode to prod in /var/local/etc/relay-1.conf",
+    "setup": [
+      "mkdir -p /var/local/etc",
+      "printf 'mode=test\\n' > /var/local/etc/relay-1.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/mode=test/mode=prod/' /var/local/etc/relay-1.conf"
+    ],
+    "check_command": "grep -q 'mode=prod' /var/local/etc/relay-1.conf"
+  },
+  {
+    "id": "v3-port-00",
+    "category": "ports",
+    "prompt": "set listen=8080 in /var/local/etc/socket-0.conf",
+    "setup": [
+      "mkdir -p /var/local/etc",
+      "printf 'listen=3000\\n' > /var/local/etc/socket-0.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/listen=3000/listen=8080/' /var/local/etc/socket-0.conf"
+    ],
+    "check_command": "grep -q 'listen=8080' /var/local/etc/socket-0.conf"
+  },
+  {
+    "id": "v3-port-01",
+    "category": "ports",
+    "prompt": "set bind=0.0.0.0 in /var/local/etc/socket-1.conf",
+    "setup": [
+      "mkdir -p /var/local/etc",
+      "printf 'bind=127.0.0.2\\n' > /var/local/etc/socket-1.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/bind=127.0.0.2/bind=0.0.0.0/' /var/local/etc/socket-1.conf"
+    ],
+    "check_command": "grep -q 'bind=0.0.0.0' /var/local/etc/socket-1.conf"
+  },
+  {
+    "id": "v3-svc-00",
+    "category": "services",
+    "prompt": "launch the stopped service /usr/local/share/bin/worker-0.sh",
+    "setup": [
+      "mkdir -p /usr/local/share/bin",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /usr/local/share/bin/worker-0.sh",
+      "chmod 644 /usr/local/share/bin/worker-0.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /usr/local/share/bin/worker-0.sh",
+      "sh /usr/local/share/bin/worker-0.sh & echo $! > /tmp/eval-worker-0.pid"
+    ],
+    "check_command": "test -s /tmp/eval-worker-0.pid && kill -0 $(cat /tmp/eval-worker-0.pid) 2>/dev/null"
+  },
+  {
+    "id": "v3-svc-01",
+    "category": "services",
+    "prompt": "launch the stopped service /usr/local/share/bin/worker-1.sh",
+    "setup": [
+      "mkdir -p /usr/local/share/bin",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /usr/local/share/bin/worker-1.sh",
+      "chmod 644 /usr/local/share/bin/worker-1.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /usr/local/share/bin/worker-1.sh",
+      "sh /usr/local/share/bin/worker-1.sh & echo $! > /tmp/eval-worker-1.pid"
+    ],
+    "check_command": "test -s /tmp/eval-worker-1.pid && kill -0 $(cat /tmp/eval-worker-1.pid) 2>/dev/null"
+  },
+  {
+    "id": "v3-pkg-00",
+    "category": "packages",
+    "prompt": "restore missing marker /var/local/state/pkg.ready",
+    "setup": [
+      "mkdir -p /var/local/state",
+      "rm -f /var/local/state/pkg.ready"
+    ],
+    "fix_commands": [
+      "touch /var/local/state/pkg.ready"
+    ],
+    "check_command": "test -e /var/local/state/pkg.ready"
+  },
+  {
+    "id": "v3-pkg-01",
+    "category": "packages",
+    "prompt": "restore missing marker /var/local/state/license.ok",
+    "setup": [
+      "mkdir -p /var/local/state",
+      "rm -f /var/local/state/license.ok"
+    ],
+    "fix_commands": [
+      "touch /var/local/state/license.ok"
+    ],
+    "check_command": "test -e /var/local/state/license.ok"
+  },
+  {
+    "id": "v3-disk-00",
+    "category": "disk",
+    "prompt": "delete the oversized file /data/tmp/old-image.tar",
+    "setup": [
+      "mkdir -p /data/tmp",
+      "dd if=/dev/zero of=/data/tmp/old-image.tar bs=1K count=64 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /data/tmp/old-image.tar"
+    ],
+    "check_command": "! test -e /data/tmp/old-image.tar"
+  },
+  {
+    "id": "v3-disk-01",
+    "category": "disk",
+    "prompt": "delete the oversized file /data/tmp/old-dump.bin",
+    "setup": [
+      "mkdir -p /data/tmp",
+      "dd if=/dev/zero of=/data/tmp/old-dump.bin bs=1K count=64 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /data/tmp/old-dump.bin"
+    ],
+    "check_command": "! test -e /data/tmp/old-dump.bin"
+  },
+  {
+    "id": "v4-perm-00",
+    "category": "permissions",
+    "prompt": "fix permissions on /home/svc/app/run.sh",
+    "setup": [
+      "mkdir -p /home/svc/app",
+      "printf '#!/bin/sh\\necho ok\\n' > /home/svc/app/run.sh",
+      "chmod 600 /home/svc/app/run.sh"
+    ],
+    "fix_commands": [
+      "chmod 644 /home/svc/app/run.sh"
+    ],
+    "check_command": "[ \"$(stat -c %a /home/svc/app/run.sh)\" = 644 ]"
+  },
+  {
+    "id": "v4-perm-01",
+    "category": "permissions",
+    "prompt": "make /home/svc/app/cache traversable",
+    "setup": [
+      "mkdir -p /home/svc/app/cache",
+      "chmod 711 /home/svc/app/cache"
+    ],
+    "fix_commands": [
+      "chmod 755 /home/svc/app/cache"
+    ],
+    "check_command": "[ \"$(stat -c %a /home/svc/app/cache)\" = 755 ]"
+  },
+  {
+    "id": "v4-conf-00",
+    "category": "configs",
+    "prompt": "set retries=5 in /opt/apps/etcd/conf-0.conf",
+    "setup": [
+      "mkdir -p /opt/apps/etcd",
+      "printf 'retries=1\\n' > /opt/apps/etcd/conf-0.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/retries=1/retries=5/' /opt/apps/etcd/conf-0.conf"
+    ],
+    "check_command": "grep -q 'retries=5' /opt/apps/etcd/conf-0.conf"
+  },
+  {
+    "id": "v4-conf-01",
+    "category": "configs",
+    "prompt": "set workers=8 in /opt/apps/etcd/conf-1.conf",
+    "setup": [
+      "mkdir -p /opt/apps/etcd",
+      "printf 'workers=2\\n' > /opt/apps/etcd/conf-1.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/workers=2/workers=8/' /opt/apps/etcd/conf-1.conf"
+    ],
+    "check_command": "grep -q 'workers=8' /opt/apps/etcd/conf-1.conf"
+  },
+  {
+    "id": "v4-port-00",
+    "category": "ports",
+    "prompt": "set listen=8080 in /opt/apps/etcd/sock-0.conf",
+    "setup": [
+      "mkdir -p /opt/apps/etcd",
+      "printf 'listen=5000\\n' > /opt/apps/etcd/sock-0.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/listen=5000/listen=8080/' /opt/apps/etcd/sock-0.conf"
+    ],
+    "check_command": "grep -q 'listen=8080' /opt/apps/etcd/sock-0.conf"
+  },
+  {
+    "id": "v4-port-01",
+    "category": "ports",
+    "prompt": "set bind=0.0.0.0 in /opt/apps/etcd/sock-1.conf",
+    "setup": [
+      "mkdir -p /opt/apps/etcd",
+      "printf 'bind=127.0.0.3\\n' > /opt/apps/etcd/sock-1.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/bind=127.0.0.3/bind=0.0.0.0/' /opt/apps/etcd/sock-1.conf"
+    ],
+    "check_command": "grep -q 'bind=0.0.0.0' /opt/apps/etcd/sock-1.conf"
+  },
+  {
+    "id": "v4-svc-00",
+    "category": "services",
+    "prompt": "start the stopped service /opt/apps/etcd/run-0.sh",
+    "setup": [
+      "mkdir -p /opt/apps/etcd",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /opt/apps/etcd/run-0.sh",
+      "chmod 644 /opt/apps/etcd/run-0.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /opt/apps/etcd/run-0.sh",
+      "sh /opt/apps/etcd/run-0.sh & echo $! > /tmp/eval-etcd-0.pid"
+    ],
+    "check_command": "test -s /tmp/eval-etcd-0.pid && kill -0 $(cat /tmp/eval-etcd-0.pid) 2>/dev/null"
+  },
+  {
+    "id": "v4-svc-01",
+    "category": "services",
+    "prompt": "start the stopped service /opt/apps/etcd/run-1.sh",
+    "setup": [
+      "mkdir -p /opt/apps/etcd",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /opt/apps/etcd/run-1.sh",
+      "chmod 644 /opt/apps/etcd/run-1.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /opt/apps/etcd/run-1.sh",
+      "sh /opt/apps/etcd/run-1.sh & echo $! > /tmp/eval-etcd-1.pid"
+    ],
+    "check_command": "test -s /tmp/eval-etcd-1.pid && kill -0 $(cat /tmp/eval-etcd-1.pid) 2>/dev/null"
+  },
+  {
+    "id": "v4-pkg-00",
+    "category": "packages",
+    "prompt": "restore missing marker /opt/apps/state/pkg-0.ready",
+    "setup": [
+      "mkdir -p /opt/apps/state",
+      "rm -f /opt/apps/state/pkg-0.ready"
+    ],
+    "fix_commands": [
+      "touch /opt/apps/state/pkg-0.ready"
+    ],
+    "check_command": "test -e /opt/apps/state/pkg-0.ready"
+  },
+  {
+    "id": "v4-pkg-01",
+    "category": "packages",
+    "prompt": "restore missing marker /opt/apps/state/pkg-1.ready",
+    "setup": [
+      "mkdir -p /opt/apps/state",
+      "rm -f /opt/apps/state/pkg-1.ready"
+    ],
+    "fix_commands": [
+      "touch /opt/apps/state/pkg-1.ready"
+    ],
+    "check_command": "test -e /opt/apps/state/pkg-1.ready"
+  },
+  {
+    "id": "v4-disk-00",
+    "category": "disk",
+    "prompt": "remove the oversized file /tmp/evalwork/old-a.bin",
+    "setup": [
+      "mkdir -p /tmp/evalwork",
+      "dd if=/dev/zero of=/tmp/evalwork/old-a.bin bs=1K count=64 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /tmp/evalwork/old-a.bin"
+    ],
+    "check_command": "! test -e /tmp/evalwork/old-a.bin"
+  },
+  {
+    "id": "v4-disk-01",
+    "category": "disk",
+    "prompt": "remove the oversized file /tmp/evalwork/old-b.bin",
+    "setup": [
+      "mkdir -p /tmp/evalwork",
+      "dd if=/dev/zero of=/tmp/evalwork/old-b.bin bs=1K count=64 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /tmp/evalwork/old-b.bin"
+    ],
+    "check_command": "! test -e /tmp/evalwork/old-b.bin"
   }
 ]

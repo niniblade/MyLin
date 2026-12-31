@@ -1598,5 +1598,2405 @@
       "rm -f /opt/svc/bigfile_119.bin"
     ],
     "check_command": "! test -e /opt/svc/bigfile_119.bin"
+  },
+  {
+    "id": "gen-per-120",
+    "category": "permissions",
+    "prompt": "fix permissions on /data/app/perm_120",
+    "setup": [
+      "mkdir -p /data/app/perm_120",
+      "chmod 600 /data/app/perm_120"
+    ],
+    "fix_commands": [
+      "chmod 755 /data/app/perm_120"
+    ],
+    "check_command": "[ \"$(stat -c %a /data/app/perm_120)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-121",
+    "category": "configs",
+    "prompt": "set retries=4 in /data/app/con_121.conf",
+    "setup": [
+      "mkdir -p /data/app",
+      "printf 'retries=80\\n' > /data/app/con_121.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/retries=80/retries=4/' /data/app/con_121.conf"
+    ],
+    "check_command": "grep -q 'retries=4' /data/app/con_121.conf"
+  },
+  {
+    "id": "gen-por-122",
+    "category": "ports",
+    "prompt": "set workers=4 in /data/app/por_122.conf",
+    "setup": [
+      "mkdir -p /data/app",
+      "printf 'workers=false\\n' > /data/app/por_122.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/workers=false/workers=4/' /data/app/por_122.conf"
+    ],
+    "check_command": "grep -q 'workers=4' /data/app/por_122.conf"
+  },
+  {
+    "id": "gen-ser-123",
+    "category": "services",
+    "prompt": "start the stopped service /data/app/daemon_123.sh",
+    "setup": [
+      "mkdir -p /data/app",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /data/app/daemon_123.sh",
+      "chmod 644 /data/app/daemon_123.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /data/app/daemon_123.sh",
+      "sh /data/app/daemon_123.sh & echo $! > /tmp/daemon_123.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_123.pid && kill -0 $(cat /tmp/daemon_123.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-124",
+    "category": "packages",
+    "prompt": "restore missing install marker /data/app/.installed_124",
+    "setup": [
+      "mkdir -p /data/app",
+      "rm -f /data/app/.installed_124"
+    ],
+    "fix_commands": [
+      "touch /data/app/.installed_124"
+    ],
+    "check_command": "test -e /data/app/.installed_124"
+  },
+  {
+    "id": "gen-dis-125",
+    "category": "disk",
+    "prompt": "free disk space by deleting /data/app/bigfile_125.bin",
+    "setup": [
+      "mkdir -p /data/app",
+      "dd if=/dev/zero of=/data/app/bigfile_125.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /data/app/bigfile_125.bin"
+    ],
+    "check_command": "! test -e /data/app/bigfile_125.bin"
+  },
+  {
+    "id": "gen-per-126",
+    "category": "permissions",
+    "prompt": "fix permissions on /srv/node/perm_126",
+    "setup": [
+      "mkdir -p /srv/node/perm_126",
+      "chmod 600 /srv/node/perm_126"
+    ],
+    "fix_commands": [
+      "chmod 755 /srv/node/perm_126"
+    ],
+    "check_command": "[ \"$(stat -c %a /srv/node/perm_126)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-127",
+    "category": "configs",
+    "prompt": "set bind=8080 in /srv/node/con_127.conf",
+    "setup": [
+      "mkdir -p /srv/node",
+      "printf 'bind=80\\n' > /srv/node/con_127.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/bind=80/bind=8080/' /srv/node/con_127.conf"
+    ],
+    "check_command": "grep -q 'bind=8080' /srv/node/con_127.conf"
+  },
+  {
+    "id": "gen-por-128",
+    "category": "ports",
+    "prompt": "set retries=4 in /srv/node/por_128.conf",
+    "setup": [
+      "mkdir -p /srv/node",
+      "printf 'retries=1\\n' > /srv/node/por_128.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/retries=1/retries=4/' /srv/node/por_128.conf"
+    ],
+    "check_command": "grep -q 'retries=4' /srv/node/por_128.conf"
+  },
+  {
+    "id": "gen-ser-129",
+    "category": "services",
+    "prompt": "start the stopped service /srv/node/daemon_129.sh",
+    "setup": [
+      "mkdir -p /srv/node",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /srv/node/daemon_129.sh",
+      "chmod 644 /srv/node/daemon_129.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /srv/node/daemon_129.sh",
+      "sh /srv/node/daemon_129.sh & echo $! > /tmp/daemon_129.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_129.pid && kill -0 $(cat /tmp/daemon_129.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-130",
+    "category": "packages",
+    "prompt": "restore missing install marker /srv/node/.installed_130",
+    "setup": [
+      "mkdir -p /srv/node",
+      "rm -f /srv/node/.installed_130"
+    ],
+    "fix_commands": [
+      "touch /srv/node/.installed_130"
+    ],
+    "check_command": "test -e /srv/node/.installed_130"
+  },
+  {
+    "id": "gen-dis-131",
+    "category": "disk",
+    "prompt": "free disk space by deleting /srv/node/bigfile_131.bin",
+    "setup": [
+      "mkdir -p /srv/node",
+      "dd if=/dev/zero of=/srv/node/bigfile_131.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /srv/node/bigfile_131.bin"
+    ],
+    "check_command": "! test -e /srv/node/bigfile_131.bin"
+  },
+  {
+    "id": "gen-per-132",
+    "category": "permissions",
+    "prompt": "fix permissions on /home/deploy/perm_132",
+    "setup": [
+      "mkdir -p /home/deploy/perm_132",
+      "chmod 640 /home/deploy/perm_132"
+    ],
+    "fix_commands": [
+      "chmod 755 /home/deploy/perm_132"
+    ],
+    "check_command": "[ \"$(stat -c %a /home/deploy/perm_132)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-133",
+    "category": "configs",
+    "prompt": "set listen=30 in /home/deploy/con_133.conf",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "printf 'listen=80\\n' > /home/deploy/con_133.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/listen=80/listen=30/' /home/deploy/con_133.conf"
+    ],
+    "check_command": "grep -q 'listen=30' /home/deploy/con_133.conf"
+  },
+  {
+    "id": "gen-por-134",
+    "category": "ports",
+    "prompt": "set bind=0.0.0.0 in /home/deploy/por_134.conf",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "printf 'bind=9000\\n' > /home/deploy/por_134.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/bind=9000/bind=0.0.0.0/' /home/deploy/por_134.conf"
+    ],
+    "check_command": "grep -q 'bind=0.0.0.0' /home/deploy/por_134.conf"
+  },
+  {
+    "id": "gen-ser-135",
+    "category": "services",
+    "prompt": "start the stopped service /home/deploy/daemon_135.sh",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /home/deploy/daemon_135.sh",
+      "chmod 644 /home/deploy/daemon_135.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /home/deploy/daemon_135.sh",
+      "sh /home/deploy/daemon_135.sh & echo $! > /tmp/daemon_135.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_135.pid && kill -0 $(cat /tmp/daemon_135.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-136",
+    "category": "packages",
+    "prompt": "restore missing install marker /home/deploy/.installed_136",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "rm -f /home/deploy/.installed_136"
+    ],
+    "fix_commands": [
+      "touch /home/deploy/.installed_136"
+    ],
+    "check_command": "test -e /home/deploy/.installed_136"
+  },
+  {
+    "id": "gen-dis-137",
+    "category": "disk",
+    "prompt": "free disk space by deleting /home/deploy/bigfile_137.bin",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "dd if=/dev/zero of=/home/deploy/bigfile_137.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /home/deploy/bigfile_137.bin"
+    ],
+    "check_command": "! test -e /home/deploy/bigfile_137.bin"
+  },
+  {
+    "id": "gen-per-138",
+    "category": "permissions",
+    "prompt": "fix permissions on /tmp/work/perm_138",
+    "setup": [
+      "mkdir -p /tmp/work/perm_138",
+      "chmod 711 /tmp/work/perm_138"
+    ],
+    "fix_commands": [
+      "chmod 755 /tmp/work/perm_138"
+    ],
+    "check_command": "[ \"$(stat -c %a /tmp/work/perm_138)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-139",
+    "category": "configs",
+    "prompt": "set debug=true in /tmp/work/con_139.conf",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "printf 'debug=1\\n' > /tmp/work/con_139.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/debug=1/debug=true/' /tmp/work/con_139.conf"
+    ],
+    "check_command": "grep -q 'debug=true' /tmp/work/con_139.conf"
+  },
+  {
+    "id": "gen-por-140",
+    "category": "ports",
+    "prompt": "set listen=30 in /tmp/work/por_140.conf",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "printf 'listen=9000\\n' > /tmp/work/por_140.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/listen=9000/listen=30/' /tmp/work/por_140.conf"
+    ],
+    "check_command": "grep -q 'listen=30' /tmp/work/por_140.conf"
+  },
+  {
+    "id": "gen-ser-141",
+    "category": "services",
+    "prompt": "start the stopped service /tmp/work/daemon_141.sh",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /tmp/work/daemon_141.sh",
+      "chmod 644 /tmp/work/daemon_141.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /tmp/work/daemon_141.sh",
+      "sh /tmp/work/daemon_141.sh & echo $! > /tmp/daemon_141.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_141.pid && kill -0 $(cat /tmp/daemon_141.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-142",
+    "category": "packages",
+    "prompt": "restore missing install marker /tmp/work/.installed_142",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "rm -f /tmp/work/.installed_142"
+    ],
+    "fix_commands": [
+      "touch /tmp/work/.installed_142"
+    ],
+    "check_command": "test -e /tmp/work/.installed_142"
+  },
+  {
+    "id": "gen-dis-143",
+    "category": "disk",
+    "prompt": "free disk space by deleting /tmp/work/bigfile_143.bin",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "dd if=/dev/zero of=/tmp/work/bigfile_143.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /tmp/work/bigfile_143.bin"
+    ],
+    "check_command": "! test -e /tmp/work/bigfile_143.bin"
+  },
+  {
+    "id": "gen-per-144",
+    "category": "permissions",
+    "prompt": "fix permissions on /var/lib/mylin/perm_144",
+    "setup": [
+      "mkdir -p /var/lib/mylin/perm_144",
+      "chmod 600 /var/lib/mylin/perm_144"
+    ],
+    "fix_commands": [
+      "chmod 755 /var/lib/mylin/perm_144"
+    ],
+    "check_command": "[ \"$(stat -c %a /var/lib/mylin/perm_144)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-145",
+    "category": "configs",
+    "prompt": "set mode=9090 in /var/lib/mylin/con_145.conf",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "printf 'mode=1\\n' > /var/lib/mylin/con_145.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/mode=1/mode=9090/' /var/lib/mylin/con_145.conf"
+    ],
+    "check_command": "grep -q 'mode=9090' /var/lib/mylin/con_145.conf"
+  },
+  {
+    "id": "gen-por-146",
+    "category": "ports",
+    "prompt": "set debug=true in /var/lib/mylin/por_146.conf",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "printf 'debug=false\\n' > /var/lib/mylin/por_146.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/debug=false/debug=true/' /var/lib/mylin/por_146.conf"
+    ],
+    "check_command": "grep -q 'debug=true' /var/lib/mylin/por_146.conf"
+  },
+  {
+    "id": "gen-ser-147",
+    "category": "services",
+    "prompt": "start the stopped service /var/lib/mylin/daemon_147.sh",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /var/lib/mylin/daemon_147.sh",
+      "chmod 644 /var/lib/mylin/daemon_147.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /var/lib/mylin/daemon_147.sh",
+      "sh /var/lib/mylin/daemon_147.sh & echo $! > /tmp/daemon_147.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_147.pid && kill -0 $(cat /tmp/daemon_147.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-148",
+    "category": "packages",
+    "prompt": "restore missing install marker /var/lib/mylin/.installed_148",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "rm -f /var/lib/mylin/.installed_148"
+    ],
+    "fix_commands": [
+      "touch /var/lib/mylin/.installed_148"
+    ],
+    "check_command": "test -e /var/lib/mylin/.installed_148"
+  },
+  {
+    "id": "gen-dis-149",
+    "category": "disk",
+    "prompt": "free disk space by deleting /var/lib/mylin/bigfile_149.bin",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "dd if=/dev/zero of=/var/lib/mylin/bigfile_149.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /var/lib/mylin/bigfile_149.bin"
+    ],
+    "check_command": "! test -e /var/lib/mylin/bigfile_149.bin"
+  },
+  {
+    "id": "gen-per-150",
+    "category": "permissions",
+    "prompt": "fix permissions on /opt/svc/perm_150",
+    "setup": [
+      "mkdir -p /opt/svc/perm_150",
+      "chmod 600 /opt/svc/perm_150"
+    ],
+    "fix_commands": [
+      "chmod 755 /opt/svc/perm_150"
+    ],
+    "check_command": "[ \"$(stat -c %a /opt/svc/perm_150)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-151",
+    "category": "configs",
+    "prompt": "set timeout=4 in /opt/svc/con_151.conf",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "printf 'timeout=dev\\n' > /opt/svc/con_151.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/timeout=dev/timeout=4/' /opt/svc/con_151.conf"
+    ],
+    "check_command": "grep -q 'timeout=4' /opt/svc/con_151.conf"
+  },
+  {
+    "id": "gen-por-152",
+    "category": "ports",
+    "prompt": "set mode=9090 in /opt/svc/por_152.conf",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "printf 'mode=3\\n' > /opt/svc/por_152.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/mode=3/mode=9090/' /opt/svc/por_152.conf"
+    ],
+    "check_command": "grep -q 'mode=9090' /opt/svc/por_152.conf"
+  },
+  {
+    "id": "gen-ser-153",
+    "category": "services",
+    "prompt": "start the stopped service /opt/svc/daemon_153.sh",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /opt/svc/daemon_153.sh",
+      "chmod 644 /opt/svc/daemon_153.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /opt/svc/daemon_153.sh",
+      "sh /opt/svc/daemon_153.sh & echo $! > /tmp/daemon_153.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_153.pid && kill -0 $(cat /tmp/daemon_153.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-154",
+    "category": "packages",
+    "prompt": "restore missing install marker /opt/svc/.installed_154",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "rm -f /opt/svc/.installed_154"
+    ],
+    "fix_commands": [
+      "touch /opt/svc/.installed_154"
+    ],
+    "check_command": "test -e /opt/svc/.installed_154"
+  },
+  {
+    "id": "gen-dis-155",
+    "category": "disk",
+    "prompt": "free disk space by deleting /opt/svc/bigfile_155.bin",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "dd if=/dev/zero of=/opt/svc/bigfile_155.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /opt/svc/bigfile_155.bin"
+    ],
+    "check_command": "! test -e /opt/svc/bigfile_155.bin"
+  },
+  {
+    "id": "gen-per-156",
+    "category": "permissions",
+    "prompt": "fix permissions on /data/app/perm_156",
+    "setup": [
+      "mkdir -p /data/app/perm_156",
+      "chmod 700 /data/app/perm_156"
+    ],
+    "fix_commands": [
+      "chmod 755 /data/app/perm_156"
+    ],
+    "check_command": "[ \"$(stat -c %a /data/app/perm_156)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-157",
+    "category": "configs",
+    "prompt": "set workers=4 in /data/app/con_157.conf",
+    "setup": [
+      "mkdir -p /data/app",
+      "printf 'workers=9000\\n' > /data/app/con_157.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/workers=9000/workers=4/' /data/app/con_157.conf"
+    ],
+    "check_command": "grep -q 'workers=4' /data/app/con_157.conf"
+  },
+  {
+    "id": "gen-por-158",
+    "category": "ports",
+    "prompt": "set timeout=8080 in /data/app/por_158.conf",
+    "setup": [
+      "mkdir -p /data/app",
+      "printf 'timeout=false\\n' > /data/app/por_158.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/timeout=false/timeout=8080/' /data/app/por_158.conf"
+    ],
+    "check_command": "grep -q 'timeout=8080' /data/app/por_158.conf"
+  },
+  {
+    "id": "gen-ser-159",
+    "category": "services",
+    "prompt": "start the stopped service /data/app/daemon_159.sh",
+    "setup": [
+      "mkdir -p /data/app",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /data/app/daemon_159.sh",
+      "chmod 644 /data/app/daemon_159.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /data/app/daemon_159.sh",
+      "sh /data/app/daemon_159.sh & echo $! > /tmp/daemon_159.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_159.pid && kill -0 $(cat /tmp/daemon_159.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-160",
+    "category": "packages",
+    "prompt": "restore missing install marker /data/app/.installed_160",
+    "setup": [
+      "mkdir -p /data/app",
+      "rm -f /data/app/.installed_160"
+    ],
+    "fix_commands": [
+      "touch /data/app/.installed_160"
+    ],
+    "check_command": "test -e /data/app/.installed_160"
+  },
+  {
+    "id": "gen-dis-161",
+    "category": "disk",
+    "prompt": "free disk space by deleting /data/app/bigfile_161.bin",
+    "setup": [
+      "mkdir -p /data/app",
+      "dd if=/dev/zero of=/data/app/bigfile_161.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /data/app/bigfile_161.bin"
+    ],
+    "check_command": "! test -e /data/app/bigfile_161.bin"
+  },
+  {
+    "id": "gen-per-162",
+    "category": "permissions",
+    "prompt": "fix permissions on /srv/node/perm_162",
+    "setup": [
+      "mkdir -p /srv/node/perm_162",
+      "chmod 711 /srv/node/perm_162"
+    ],
+    "fix_commands": [
+      "chmod 755 /srv/node/perm_162"
+    ],
+    "check_command": "[ \"$(stat -c %a /srv/node/perm_162)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-163",
+    "category": "configs",
+    "prompt": "set retries=0.0.0.0 in /srv/node/con_163.conf",
+    "setup": [
+      "mkdir -p /srv/node",
+      "printf 'retries=127.0.0.1\\n' > /srv/node/con_163.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/retries=127.0.0.1/retries=0.0.0.0/' /srv/node/con_163.conf"
+    ],
+    "check_command": "grep -q 'retries=0.0.0.0' /srv/node/con_163.conf"
+  },
+  {
+    "id": "gen-por-164",
+    "category": "ports",
+    "prompt": "set workers=true in /srv/node/por_164.conf",
+    "setup": [
+      "mkdir -p /srv/node",
+      "printf 'workers=1\\n' > /srv/node/por_164.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/workers=1/workers=true/' /srv/node/por_164.conf"
+    ],
+    "check_command": "grep -q 'workers=true' /srv/node/por_164.conf"
+  },
+  {
+    "id": "gen-ser-165",
+    "category": "services",
+    "prompt": "start the stopped service /srv/node/daemon_165.sh",
+    "setup": [
+      "mkdir -p /srv/node",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /srv/node/daemon_165.sh",
+      "chmod 644 /srv/node/daemon_165.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /srv/node/daemon_165.sh",
+      "sh /srv/node/daemon_165.sh & echo $! > /tmp/daemon_165.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_165.pid && kill -0 $(cat /tmp/daemon_165.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-166",
+    "category": "packages",
+    "prompt": "restore missing install marker /srv/node/.installed_166",
+    "setup": [
+      "mkdir -p /srv/node",
+      "rm -f /srv/node/.installed_166"
+    ],
+    "fix_commands": [
+      "touch /srv/node/.installed_166"
+    ],
+    "check_command": "test -e /srv/node/.installed_166"
+  },
+  {
+    "id": "gen-dis-167",
+    "category": "disk",
+    "prompt": "free disk space by deleting /srv/node/bigfile_167.bin",
+    "setup": [
+      "mkdir -p /srv/node",
+      "dd if=/dev/zero of=/srv/node/bigfile_167.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /srv/node/bigfile_167.bin"
+    ],
+    "check_command": "! test -e /srv/node/bigfile_167.bin"
+  },
+  {
+    "id": "gen-per-168",
+    "category": "permissions",
+    "prompt": "fix permissions on /home/deploy/perm_168",
+    "setup": [
+      "mkdir -p /home/deploy/perm_168",
+      "chmod 711 /home/deploy/perm_168"
+    ],
+    "fix_commands": [
+      "chmod 755 /home/deploy/perm_168"
+    ],
+    "check_command": "[ \"$(stat -c %a /home/deploy/perm_168)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-169",
+    "category": "configs",
+    "prompt": "set bind=true in /home/deploy/con_169.conf",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "printf 'bind=127.0.0.1\\n' > /home/deploy/con_169.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/bind=127.0.0.1/bind=true/' /home/deploy/con_169.conf"
+    ],
+    "check_command": "grep -q 'bind=true' /home/deploy/con_169.conf"
+  },
+  {
+    "id": "gen-por-170",
+    "category": "ports",
+    "prompt": "set retries=true in /home/deploy/por_170.conf",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "printf 'retries=127.0.0.1\\n' > /home/deploy/por_170.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/retries=127.0.0.1/retries=true/' /home/deploy/por_170.conf"
+    ],
+    "check_command": "grep -q 'retries=true' /home/deploy/por_170.conf"
+  },
+  {
+    "id": "gen-ser-171",
+    "category": "services",
+    "prompt": "start the stopped service /home/deploy/daemon_171.sh",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /home/deploy/daemon_171.sh",
+      "chmod 644 /home/deploy/daemon_171.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /home/deploy/daemon_171.sh",
+      "sh /home/deploy/daemon_171.sh & echo $! > /tmp/daemon_171.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_171.pid && kill -0 $(cat /tmp/daemon_171.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-172",
+    "category": "packages",
+    "prompt": "restore missing install marker /home/deploy/.installed_172",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "rm -f /home/deploy/.installed_172"
+    ],
+    "fix_commands": [
+      "touch /home/deploy/.installed_172"
+    ],
+    "check_command": "test -e /home/deploy/.installed_172"
+  },
+  {
+    "id": "gen-dis-173",
+    "category": "disk",
+    "prompt": "free disk space by deleting /home/deploy/bigfile_173.bin",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "dd if=/dev/zero of=/home/deploy/bigfile_173.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /home/deploy/bigfile_173.bin"
+    ],
+    "check_command": "! test -e /home/deploy/bigfile_173.bin"
+  },
+  {
+    "id": "gen-per-174",
+    "category": "permissions",
+    "prompt": "fix permissions on /tmp/work/perm_174",
+    "setup": [
+      "mkdir -p /tmp/work/perm_174",
+      "chmod 750 /tmp/work/perm_174"
+    ],
+    "fix_commands": [
+      "chmod 755 /tmp/work/perm_174"
+    ],
+    "check_command": "[ \"$(stat -c %a /tmp/work/perm_174)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-175",
+    "category": "configs",
+    "prompt": "set listen=30 in /tmp/work/con_175.conf",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "printf 'listen=80\\n' > /tmp/work/con_175.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/listen=80/listen=30/' /tmp/work/con_175.conf"
+    ],
+    "check_command": "grep -q 'listen=30' /tmp/work/con_175.conf"
+  },
+  {
+    "id": "gen-por-176",
+    "category": "ports",
+    "prompt": "set bind=9090 in /tmp/work/por_176.conf",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "printf 'bind=80\\n' > /tmp/work/por_176.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/bind=80/bind=9090/' /tmp/work/por_176.conf"
+    ],
+    "check_command": "grep -q 'bind=9090' /tmp/work/por_176.conf"
+  },
+  {
+    "id": "gen-ser-177",
+    "category": "services",
+    "prompt": "start the stopped service /tmp/work/daemon_177.sh",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /tmp/work/daemon_177.sh",
+      "chmod 644 /tmp/work/daemon_177.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /tmp/work/daemon_177.sh",
+      "sh /tmp/work/daemon_177.sh & echo $! > /tmp/daemon_177.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_177.pid && kill -0 $(cat /tmp/daemon_177.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-178",
+    "category": "packages",
+    "prompt": "restore missing install marker /tmp/work/.installed_178",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "rm -f /tmp/work/.installed_178"
+    ],
+    "fix_commands": [
+      "touch /tmp/work/.installed_178"
+    ],
+    "check_command": "test -e /tmp/work/.installed_178"
+  },
+  {
+    "id": "gen-dis-179",
+    "category": "disk",
+    "prompt": "free disk space by deleting /tmp/work/bigfile_179.bin",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "dd if=/dev/zero of=/tmp/work/bigfile_179.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /tmp/work/bigfile_179.bin"
+    ],
+    "check_command": "! test -e /tmp/work/bigfile_179.bin"
+  },
+  {
+    "id": "gen-per-180",
+    "category": "permissions",
+    "prompt": "fix permissions on /var/lib/mylin/perm_180",
+    "setup": [
+      "mkdir -p /var/lib/mylin/perm_180",
+      "chmod 700 /var/lib/mylin/perm_180"
+    ],
+    "fix_commands": [
+      "chmod 755 /var/lib/mylin/perm_180"
+    ],
+    "check_command": "[ \"$(stat -c %a /var/lib/mylin/perm_180)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-181",
+    "category": "configs",
+    "prompt": "set debug=4 in /var/lib/mylin/con_181.conf",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "printf 'debug=1\\n' > /var/lib/mylin/con_181.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/debug=1/debug=4/' /var/lib/mylin/con_181.conf"
+    ],
+    "check_command": "grep -q 'debug=4' /var/lib/mylin/con_181.conf"
+  },
+  {
+    "id": "gen-por-182",
+    "category": "ports",
+    "prompt": "set listen=true in /var/lib/mylin/por_182.conf",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "printf 'listen=127.0.0.1\\n' > /var/lib/mylin/por_182.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/listen=127.0.0.1/listen=true/' /var/lib/mylin/por_182.conf"
+    ],
+    "check_command": "grep -q 'listen=true' /var/lib/mylin/por_182.conf"
+  },
+  {
+    "id": "gen-ser-183",
+    "category": "services",
+    "prompt": "start the stopped service /var/lib/mylin/daemon_183.sh",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /var/lib/mylin/daemon_183.sh",
+      "chmod 644 /var/lib/mylin/daemon_183.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /var/lib/mylin/daemon_183.sh",
+      "sh /var/lib/mylin/daemon_183.sh & echo $! > /tmp/daemon_183.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_183.pid && kill -0 $(cat /tmp/daemon_183.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-184",
+    "category": "packages",
+    "prompt": "restore missing install marker /var/lib/mylin/.installed_184",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "rm -f /var/lib/mylin/.installed_184"
+    ],
+    "fix_commands": [
+      "touch /var/lib/mylin/.installed_184"
+    ],
+    "check_command": "test -e /var/lib/mylin/.installed_184"
+  },
+  {
+    "id": "gen-dis-185",
+    "category": "disk",
+    "prompt": "free disk space by deleting /var/lib/mylin/bigfile_185.bin",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "dd if=/dev/zero of=/var/lib/mylin/bigfile_185.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /var/lib/mylin/bigfile_185.bin"
+    ],
+    "check_command": "! test -e /var/lib/mylin/bigfile_185.bin"
+  },
+  {
+    "id": "gen-per-186",
+    "category": "permissions",
+    "prompt": "fix permissions on /opt/svc/perm_186",
+    "setup": [
+      "mkdir -p /opt/svc/perm_186",
+      "chmod 750 /opt/svc/perm_186"
+    ],
+    "fix_commands": [
+      "chmod 755 /opt/svc/perm_186"
+    ],
+    "check_command": "[ \"$(stat -c %a /opt/svc/perm_186)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-187",
+    "category": "configs",
+    "prompt": "set mode=prod in /opt/svc/con_187.conf",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "printf 'mode=dev\\n' > /opt/svc/con_187.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/mode=dev/mode=prod/' /opt/svc/con_187.conf"
+    ],
+    "check_command": "grep -q 'mode=prod' /opt/svc/con_187.conf"
+  },
+  {
+    "id": "gen-por-188",
+    "category": "ports",
+    "prompt": "set debug=30 in /opt/svc/por_188.conf",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "printf 'debug=1\\n' > /opt/svc/por_188.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/debug=1/debug=30/' /opt/svc/por_188.conf"
+    ],
+    "check_command": "grep -q 'debug=30' /opt/svc/por_188.conf"
+  },
+  {
+    "id": "gen-ser-189",
+    "category": "services",
+    "prompt": "start the stopped service /opt/svc/daemon_189.sh",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /opt/svc/daemon_189.sh",
+      "chmod 644 /opt/svc/daemon_189.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /opt/svc/daemon_189.sh",
+      "sh /opt/svc/daemon_189.sh & echo $! > /tmp/daemon_189.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_189.pid && kill -0 $(cat /tmp/daemon_189.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-190",
+    "category": "packages",
+    "prompt": "restore missing install marker /opt/svc/.installed_190",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "rm -f /opt/svc/.installed_190"
+    ],
+    "fix_commands": [
+      "touch /opt/svc/.installed_190"
+    ],
+    "check_command": "test -e /opt/svc/.installed_190"
+  },
+  {
+    "id": "gen-dis-191",
+    "category": "disk",
+    "prompt": "free disk space by deleting /opt/svc/bigfile_191.bin",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "dd if=/dev/zero of=/opt/svc/bigfile_191.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /opt/svc/bigfile_191.bin"
+    ],
+    "check_command": "! test -e /opt/svc/bigfile_191.bin"
+  },
+  {
+    "id": "gen-per-192",
+    "category": "permissions",
+    "prompt": "fix permissions on /data/app/perm_192",
+    "setup": [
+      "mkdir -p /data/app/perm_192",
+      "chmod 700 /data/app/perm_192"
+    ],
+    "fix_commands": [
+      "chmod 755 /data/app/perm_192"
+    ],
+    "check_command": "[ \"$(stat -c %a /data/app/perm_192)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-193",
+    "category": "configs",
+    "prompt": "set timeout=30 in /data/app/con_193.conf",
+    "setup": [
+      "mkdir -p /data/app",
+      "printf 'timeout=1\\n' > /data/app/con_193.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/timeout=1/timeout=30/' /data/app/con_193.conf"
+    ],
+    "check_command": "grep -q 'timeout=30' /data/app/con_193.conf"
+  },
+  {
+    "id": "gen-por-194",
+    "category": "ports",
+    "prompt": "set mode=8080 in /data/app/por_194.conf",
+    "setup": [
+      "mkdir -p /data/app",
+      "printf 'mode=80\\n' > /data/app/por_194.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/mode=80/mode=8080/' /data/app/por_194.conf"
+    ],
+    "check_command": "grep -q 'mode=8080' /data/app/por_194.conf"
+  },
+  {
+    "id": "gen-ser-195",
+    "category": "services",
+    "prompt": "start the stopped service /data/app/daemon_195.sh",
+    "setup": [
+      "mkdir -p /data/app",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /data/app/daemon_195.sh",
+      "chmod 644 /data/app/daemon_195.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /data/app/daemon_195.sh",
+      "sh /data/app/daemon_195.sh & echo $! > /tmp/daemon_195.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_195.pid && kill -0 $(cat /tmp/daemon_195.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-196",
+    "category": "packages",
+    "prompt": "restore missing install marker /data/app/.installed_196",
+    "setup": [
+      "mkdir -p /data/app",
+      "rm -f /data/app/.installed_196"
+    ],
+    "fix_commands": [
+      "touch /data/app/.installed_196"
+    ],
+    "check_command": "test -e /data/app/.installed_196"
+  },
+  {
+    "id": "gen-dis-197",
+    "category": "disk",
+    "prompt": "free disk space by deleting /data/app/bigfile_197.bin",
+    "setup": [
+      "mkdir -p /data/app",
+      "dd if=/dev/zero of=/data/app/bigfile_197.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /data/app/bigfile_197.bin"
+    ],
+    "check_command": "! test -e /data/app/bigfile_197.bin"
+  },
+  {
+    "id": "gen-per-198",
+    "category": "permissions",
+    "prompt": "fix permissions on /srv/node/perm_198",
+    "setup": [
+      "mkdir -p /srv/node/perm_198",
+      "chmod 700 /srv/node/perm_198"
+    ],
+    "fix_commands": [
+      "chmod 755 /srv/node/perm_198"
+    ],
+    "check_command": "[ \"$(stat -c %a /srv/node/perm_198)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-199",
+    "category": "configs",
+    "prompt": "set workers=8080 in /srv/node/con_199.conf",
+    "setup": [
+      "mkdir -p /srv/node",
+      "printf 'workers=dev\\n' > /srv/node/con_199.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/workers=dev/workers=8080/' /srv/node/con_199.conf"
+    ],
+    "check_command": "grep -q 'workers=8080' /srv/node/con_199.conf"
+  },
+  {
+    "id": "gen-por-200",
+    "category": "ports",
+    "prompt": "set timeout=4 in /srv/node/por_200.conf",
+    "setup": [
+      "mkdir -p /srv/node",
+      "printf 'timeout=false\\n' > /srv/node/por_200.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/timeout=false/timeout=4/' /srv/node/por_200.conf"
+    ],
+    "check_command": "grep -q 'timeout=4' /srv/node/por_200.conf"
+  },
+  {
+    "id": "gen-ser-201",
+    "category": "services",
+    "prompt": "start the stopped service /srv/node/daemon_201.sh",
+    "setup": [
+      "mkdir -p /srv/node",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /srv/node/daemon_201.sh",
+      "chmod 644 /srv/node/daemon_201.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /srv/node/daemon_201.sh",
+      "sh /srv/node/daemon_201.sh & echo $! > /tmp/daemon_201.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_201.pid && kill -0 $(cat /tmp/daemon_201.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-202",
+    "category": "packages",
+    "prompt": "restore missing install marker /srv/node/.installed_202",
+    "setup": [
+      "mkdir -p /srv/node",
+      "rm -f /srv/node/.installed_202"
+    ],
+    "fix_commands": [
+      "touch /srv/node/.installed_202"
+    ],
+    "check_command": "test -e /srv/node/.installed_202"
+  },
+  {
+    "id": "gen-dis-203",
+    "category": "disk",
+    "prompt": "free disk space by deleting /srv/node/bigfile_203.bin",
+    "setup": [
+      "mkdir -p /srv/node",
+      "dd if=/dev/zero of=/srv/node/bigfile_203.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /srv/node/bigfile_203.bin"
+    ],
+    "check_command": "! test -e /srv/node/bigfile_203.bin"
+  },
+  {
+    "id": "gen-per-204",
+    "category": "permissions",
+    "prompt": "fix permissions on /home/deploy/perm_204",
+    "setup": [
+      "mkdir -p /home/deploy/perm_204",
+      "chmod 711 /home/deploy/perm_204"
+    ],
+    "fix_commands": [
+      "chmod 755 /home/deploy/perm_204"
+    ],
+    "check_command": "[ \"$(stat -c %a /home/deploy/perm_204)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-205",
+    "category": "configs",
+    "prompt": "set retries=30 in /home/deploy/con_205.conf",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "printf 'retries=1\\n' > /home/deploy/con_205.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/retries=1/retries=30/' /home/deploy/con_205.conf"
+    ],
+    "check_command": "grep -q 'retries=30' /home/deploy/con_205.conf"
+  },
+  {
+    "id": "gen-por-206",
+    "category": "ports",
+    "prompt": "set workers=8080 in /home/deploy/por_206.conf",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "printf 'workers=127.0.0.1\\n' > /home/deploy/por_206.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/workers=127.0.0.1/workers=8080/' /home/deploy/por_206.conf"
+    ],
+    "check_command": "grep -q 'workers=8080' /home/deploy/por_206.conf"
+  },
+  {
+    "id": "gen-ser-207",
+    "category": "services",
+    "prompt": "start the stopped service /home/deploy/daemon_207.sh",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /home/deploy/daemon_207.sh",
+      "chmod 644 /home/deploy/daemon_207.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /home/deploy/daemon_207.sh",
+      "sh /home/deploy/daemon_207.sh & echo $! > /tmp/daemon_207.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_207.pid && kill -0 $(cat /tmp/daemon_207.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-208",
+    "category": "packages",
+    "prompt": "restore missing install marker /home/deploy/.installed_208",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "rm -f /home/deploy/.installed_208"
+    ],
+    "fix_commands": [
+      "touch /home/deploy/.installed_208"
+    ],
+    "check_command": "test -e /home/deploy/.installed_208"
+  },
+  {
+    "id": "gen-dis-209",
+    "category": "disk",
+    "prompt": "free disk space by deleting /home/deploy/bigfile_209.bin",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "dd if=/dev/zero of=/home/deploy/bigfile_209.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /home/deploy/bigfile_209.bin"
+    ],
+    "check_command": "! test -e /home/deploy/bigfile_209.bin"
+  },
+  {
+    "id": "gen-per-210",
+    "category": "permissions",
+    "prompt": "fix permissions on /tmp/work/perm_210",
+    "setup": [
+      "mkdir -p /tmp/work/perm_210",
+      "chmod 750 /tmp/work/perm_210"
+    ],
+    "fix_commands": [
+      "chmod 755 /tmp/work/perm_210"
+    ],
+    "check_command": "[ \"$(stat -c %a /tmp/work/perm_210)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-211",
+    "category": "configs",
+    "prompt": "set bind=true in /tmp/work/con_211.conf",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "printf 'bind=dev\\n' > /tmp/work/con_211.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/bind=dev/bind=true/' /tmp/work/con_211.conf"
+    ],
+    "check_command": "grep -q 'bind=true' /tmp/work/con_211.conf"
+  },
+  {
+    "id": "gen-por-212",
+    "category": "ports",
+    "prompt": "set retries=30 in /tmp/work/por_212.conf",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "printf 'retries=dev\\n' > /tmp/work/por_212.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/retries=dev/retries=30/' /tmp/work/por_212.conf"
+    ],
+    "check_command": "grep -q 'retries=30' /tmp/work/por_212.conf"
+  },
+  {
+    "id": "gen-ser-213",
+    "category": "services",
+    "prompt": "start the stopped service /tmp/work/daemon_213.sh",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /tmp/work/daemon_213.sh",
+      "chmod 644 /tmp/work/daemon_213.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /tmp/work/daemon_213.sh",
+      "sh /tmp/work/daemon_213.sh & echo $! > /tmp/daemon_213.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_213.pid && kill -0 $(cat /tmp/daemon_213.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-214",
+    "category": "packages",
+    "prompt": "restore missing install marker /tmp/work/.installed_214",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "rm -f /tmp/work/.installed_214"
+    ],
+    "fix_commands": [
+      "touch /tmp/work/.installed_214"
+    ],
+    "check_command": "test -e /tmp/work/.installed_214"
+  },
+  {
+    "id": "gen-dis-215",
+    "category": "disk",
+    "prompt": "free disk space by deleting /tmp/work/bigfile_215.bin",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "dd if=/dev/zero of=/tmp/work/bigfile_215.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /tmp/work/bigfile_215.bin"
+    ],
+    "check_command": "! test -e /tmp/work/bigfile_215.bin"
+  },
+  {
+    "id": "gen-per-216",
+    "category": "permissions",
+    "prompt": "fix permissions on /var/lib/mylin/perm_216",
+    "setup": [
+      "mkdir -p /var/lib/mylin/perm_216",
+      "chmod 600 /var/lib/mylin/perm_216"
+    ],
+    "fix_commands": [
+      "chmod 755 /var/lib/mylin/perm_216"
+    ],
+    "check_command": "[ \"$(stat -c %a /var/lib/mylin/perm_216)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-217",
+    "category": "configs",
+    "prompt": "set listen=30 in /var/lib/mylin/con_217.conf",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "printf 'listen=dev\\n' > /var/lib/mylin/con_217.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/listen=dev/listen=30/' /var/lib/mylin/con_217.conf"
+    ],
+    "check_command": "grep -q 'listen=30' /var/lib/mylin/con_217.conf"
+  },
+  {
+    "id": "gen-por-218",
+    "category": "ports",
+    "prompt": "set bind=prod in /var/lib/mylin/por_218.conf",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "printf 'bind=3\\n' > /var/lib/mylin/por_218.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/bind=3/bind=prod/' /var/lib/mylin/por_218.conf"
+    ],
+    "check_command": "grep -q 'bind=prod' /var/lib/mylin/por_218.conf"
+  },
+  {
+    "id": "gen-ser-219",
+    "category": "services",
+    "prompt": "start the stopped service /var/lib/mylin/daemon_219.sh",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /var/lib/mylin/daemon_219.sh",
+      "chmod 644 /var/lib/mylin/daemon_219.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /var/lib/mylin/daemon_219.sh",
+      "sh /var/lib/mylin/daemon_219.sh & echo $! > /tmp/daemon_219.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_219.pid && kill -0 $(cat /tmp/daemon_219.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-220",
+    "category": "packages",
+    "prompt": "restore missing install marker /var/lib/mylin/.installed_220",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "rm -f /var/lib/mylin/.installed_220"
+    ],
+    "fix_commands": [
+      "touch /var/lib/mylin/.installed_220"
+    ],
+    "check_command": "test -e /var/lib/mylin/.installed_220"
+  },
+  {
+    "id": "gen-dis-221",
+    "category": "disk",
+    "prompt": "free disk space by deleting /var/lib/mylin/bigfile_221.bin",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "dd if=/dev/zero of=/var/lib/mylin/bigfile_221.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /var/lib/mylin/bigfile_221.bin"
+    ],
+    "check_command": "! test -e /var/lib/mylin/bigfile_221.bin"
+  },
+  {
+    "id": "gen-per-222",
+    "category": "permissions",
+    "prompt": "fix permissions on /opt/svc/perm_222",
+    "setup": [
+      "mkdir -p /opt/svc/perm_222",
+      "chmod 750 /opt/svc/perm_222"
+    ],
+    "fix_commands": [
+      "chmod 755 /opt/svc/perm_222"
+    ],
+    "check_command": "[ \"$(stat -c %a /opt/svc/perm_222)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-223",
+    "category": "configs",
+    "prompt": "set debug=0.0.0.0 in /opt/svc/con_223.conf",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "printf 'debug=9000\\n' > /opt/svc/con_223.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/debug=9000/debug=0.0.0.0/' /opt/svc/con_223.conf"
+    ],
+    "check_command": "grep -q 'debug=0.0.0.0' /opt/svc/con_223.conf"
+  },
+  {
+    "id": "gen-por-224",
+    "category": "ports",
+    "prompt": "set listen=9090 in /opt/svc/por_224.conf",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "printf 'listen=3\\n' > /opt/svc/por_224.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/listen=3/listen=9090/' /opt/svc/por_224.conf"
+    ],
+    "check_command": "grep -q 'listen=9090' /opt/svc/por_224.conf"
+  },
+  {
+    "id": "gen-ser-225",
+    "category": "services",
+    "prompt": "start the stopped service /opt/svc/daemon_225.sh",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /opt/svc/daemon_225.sh",
+      "chmod 644 /opt/svc/daemon_225.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /opt/svc/daemon_225.sh",
+      "sh /opt/svc/daemon_225.sh & echo $! > /tmp/daemon_225.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_225.pid && kill -0 $(cat /tmp/daemon_225.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-226",
+    "category": "packages",
+    "prompt": "restore missing install marker /opt/svc/.installed_226",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "rm -f /opt/svc/.installed_226"
+    ],
+    "fix_commands": [
+      "touch /opt/svc/.installed_226"
+    ],
+    "check_command": "test -e /opt/svc/.installed_226"
+  },
+  {
+    "id": "gen-dis-227",
+    "category": "disk",
+    "prompt": "free disk space by deleting /opt/svc/bigfile_227.bin",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "dd if=/dev/zero of=/opt/svc/bigfile_227.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /opt/svc/bigfile_227.bin"
+    ],
+    "check_command": "! test -e /opt/svc/bigfile_227.bin"
+  },
+  {
+    "id": "gen-per-228",
+    "category": "permissions",
+    "prompt": "fix permissions on /data/app/perm_228",
+    "setup": [
+      "mkdir -p /data/app/perm_228",
+      "chmod 750 /data/app/perm_228"
+    ],
+    "fix_commands": [
+      "chmod 755 /data/app/perm_228"
+    ],
+    "check_command": "[ \"$(stat -c %a /data/app/perm_228)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-229",
+    "category": "configs",
+    "prompt": "set mode=prod in /data/app/con_229.conf",
+    "setup": [
+      "mkdir -p /data/app",
+      "printf 'mode=127.0.0.1\\n' > /data/app/con_229.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/mode=127.0.0.1/mode=prod/' /data/app/con_229.conf"
+    ],
+    "check_command": "grep -q 'mode=prod' /data/app/con_229.conf"
+  },
+  {
+    "id": "gen-por-230",
+    "category": "ports",
+    "prompt": "set debug=9090 in /data/app/por_230.conf",
+    "setup": [
+      "mkdir -p /data/app",
+      "printf 'debug=3\\n' > /data/app/por_230.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/debug=3/debug=9090/' /data/app/por_230.conf"
+    ],
+    "check_command": "grep -q 'debug=9090' /data/app/por_230.conf"
+  },
+  {
+    "id": "gen-ser-231",
+    "category": "services",
+    "prompt": "start the stopped service /data/app/daemon_231.sh",
+    "setup": [
+      "mkdir -p /data/app",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /data/app/daemon_231.sh",
+      "chmod 644 /data/app/daemon_231.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /data/app/daemon_231.sh",
+      "sh /data/app/daemon_231.sh & echo $! > /tmp/daemon_231.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_231.pid && kill -0 $(cat /tmp/daemon_231.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-232",
+    "category": "packages",
+    "prompt": "restore missing install marker /data/app/.installed_232",
+    "setup": [
+      "mkdir -p /data/app",
+      "rm -f /data/app/.installed_232"
+    ],
+    "fix_commands": [
+      "touch /data/app/.installed_232"
+    ],
+    "check_command": "test -e /data/app/.installed_232"
+  },
+  {
+    "id": "gen-dis-233",
+    "category": "disk",
+    "prompt": "free disk space by deleting /data/app/bigfile_233.bin",
+    "setup": [
+      "mkdir -p /data/app",
+      "dd if=/dev/zero of=/data/app/bigfile_233.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /data/app/bigfile_233.bin"
+    ],
+    "check_command": "! test -e /data/app/bigfile_233.bin"
+  },
+  {
+    "id": "gen-per-234",
+    "category": "permissions",
+    "prompt": "fix permissions on /srv/node/perm_234",
+    "setup": [
+      "mkdir -p /srv/node/perm_234",
+      "chmod 750 /srv/node/perm_234"
+    ],
+    "fix_commands": [
+      "chmod 755 /srv/node/perm_234"
+    ],
+    "check_command": "[ \"$(stat -c %a /srv/node/perm_234)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-235",
+    "category": "configs",
+    "prompt": "set timeout=4 in /srv/node/con_235.conf",
+    "setup": [
+      "mkdir -p /srv/node",
+      "printf 'timeout=3\\n' > /srv/node/con_235.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/timeout=3/timeout=4/' /srv/node/con_235.conf"
+    ],
+    "check_command": "grep -q 'timeout=4' /srv/node/con_235.conf"
+  },
+  {
+    "id": "gen-por-236",
+    "category": "ports",
+    "prompt": "set mode=4 in /srv/node/por_236.conf",
+    "setup": [
+      "mkdir -p /srv/node",
+      "printf 'mode=dev\\n' > /srv/node/por_236.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/mode=dev/mode=4/' /srv/node/por_236.conf"
+    ],
+    "check_command": "grep -q 'mode=4' /srv/node/por_236.conf"
+  },
+  {
+    "id": "gen-ser-237",
+    "category": "services",
+    "prompt": "start the stopped service /srv/node/daemon_237.sh",
+    "setup": [
+      "mkdir -p /srv/node",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /srv/node/daemon_237.sh",
+      "chmod 644 /srv/node/daemon_237.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /srv/node/daemon_237.sh",
+      "sh /srv/node/daemon_237.sh & echo $! > /tmp/daemon_237.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_237.pid && kill -0 $(cat /tmp/daemon_237.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-238",
+    "category": "packages",
+    "prompt": "restore missing install marker /srv/node/.installed_238",
+    "setup": [
+      "mkdir -p /srv/node",
+      "rm -f /srv/node/.installed_238"
+    ],
+    "fix_commands": [
+      "touch /srv/node/.installed_238"
+    ],
+    "check_command": "test -e /srv/node/.installed_238"
+  },
+  {
+    "id": "gen-dis-239",
+    "category": "disk",
+    "prompt": "free disk space by deleting /srv/node/bigfile_239.bin",
+    "setup": [
+      "mkdir -p /srv/node",
+      "dd if=/dev/zero of=/srv/node/bigfile_239.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /srv/node/bigfile_239.bin"
+    ],
+    "check_command": "! test -e /srv/node/bigfile_239.bin"
+  },
+  {
+    "id": "gen-per-240",
+    "category": "permissions",
+    "prompt": "fix permissions on /home/deploy/perm_240",
+    "setup": [
+      "mkdir -p /home/deploy/perm_240",
+      "chmod 711 /home/deploy/perm_240"
+    ],
+    "fix_commands": [
+      "chmod 755 /home/deploy/perm_240"
+    ],
+    "check_command": "[ \"$(stat -c %a /home/deploy/perm_240)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-241",
+    "category": "configs",
+    "prompt": "set workers=prod in /home/deploy/con_241.conf",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "printf 'workers=127.0.0.1\\n' > /home/deploy/con_241.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/workers=127.0.0.1/workers=prod/' /home/deploy/con_241.conf"
+    ],
+    "check_command": "grep -q 'workers=prod' /home/deploy/con_241.conf"
+  },
+  {
+    "id": "gen-por-242",
+    "category": "ports",
+    "prompt": "set timeout=4 in /home/deploy/por_242.conf",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "printf 'timeout=false\\n' > /home/deploy/por_242.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/timeout=false/timeout=4/' /home/deploy/por_242.conf"
+    ],
+    "check_command": "grep -q 'timeout=4' /home/deploy/por_242.conf"
+  },
+  {
+    "id": "gen-ser-243",
+    "category": "services",
+    "prompt": "start the stopped service /home/deploy/daemon_243.sh",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /home/deploy/daemon_243.sh",
+      "chmod 644 /home/deploy/daemon_243.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /home/deploy/daemon_243.sh",
+      "sh /home/deploy/daemon_243.sh & echo $! > /tmp/daemon_243.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_243.pid && kill -0 $(cat /tmp/daemon_243.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-244",
+    "category": "packages",
+    "prompt": "restore missing install marker /home/deploy/.installed_244",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "rm -f /home/deploy/.installed_244"
+    ],
+    "fix_commands": [
+      "touch /home/deploy/.installed_244"
+    ],
+    "check_command": "test -e /home/deploy/.installed_244"
+  },
+  {
+    "id": "gen-dis-245",
+    "category": "disk",
+    "prompt": "free disk space by deleting /home/deploy/bigfile_245.bin",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "dd if=/dev/zero of=/home/deploy/bigfile_245.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /home/deploy/bigfile_245.bin"
+    ],
+    "check_command": "! test -e /home/deploy/bigfile_245.bin"
+  },
+  {
+    "id": "gen-per-246",
+    "category": "permissions",
+    "prompt": "fix permissions on /tmp/work/perm_246",
+    "setup": [
+      "mkdir -p /tmp/work/perm_246",
+      "chmod 600 /tmp/work/perm_246"
+    ],
+    "fix_commands": [
+      "chmod 755 /tmp/work/perm_246"
+    ],
+    "check_command": "[ \"$(stat -c %a /tmp/work/perm_246)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-247",
+    "category": "configs",
+    "prompt": "set retries=8080 in /tmp/work/con_247.conf",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "printf 'retries=false\\n' > /tmp/work/con_247.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/retries=false/retries=8080/' /tmp/work/con_247.conf"
+    ],
+    "check_command": "grep -q 'retries=8080' /tmp/work/con_247.conf"
+  },
+  {
+    "id": "gen-por-248",
+    "category": "ports",
+    "prompt": "set workers=30 in /tmp/work/por_248.conf",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "printf 'workers=9000\\n' > /tmp/work/por_248.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/workers=9000/workers=30/' /tmp/work/por_248.conf"
+    ],
+    "check_command": "grep -q 'workers=30' /tmp/work/por_248.conf"
+  },
+  {
+    "id": "gen-ser-249",
+    "category": "services",
+    "prompt": "start the stopped service /tmp/work/daemon_249.sh",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /tmp/work/daemon_249.sh",
+      "chmod 644 /tmp/work/daemon_249.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /tmp/work/daemon_249.sh",
+      "sh /tmp/work/daemon_249.sh & echo $! > /tmp/daemon_249.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_249.pid && kill -0 $(cat /tmp/daemon_249.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-250",
+    "category": "packages",
+    "prompt": "restore missing install marker /tmp/work/.installed_250",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "rm -f /tmp/work/.installed_250"
+    ],
+    "fix_commands": [
+      "touch /tmp/work/.installed_250"
+    ],
+    "check_command": "test -e /tmp/work/.installed_250"
+  },
+  {
+    "id": "gen-dis-251",
+    "category": "disk",
+    "prompt": "free disk space by deleting /tmp/work/bigfile_251.bin",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "dd if=/dev/zero of=/tmp/work/bigfile_251.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /tmp/work/bigfile_251.bin"
+    ],
+    "check_command": "! test -e /tmp/work/bigfile_251.bin"
+  },
+  {
+    "id": "gen-per-252",
+    "category": "permissions",
+    "prompt": "fix permissions on /var/lib/mylin/perm_252",
+    "setup": [
+      "mkdir -p /var/lib/mylin/perm_252",
+      "chmod 750 /var/lib/mylin/perm_252"
+    ],
+    "fix_commands": [
+      "chmod 755 /var/lib/mylin/perm_252"
+    ],
+    "check_command": "[ \"$(stat -c %a /var/lib/mylin/perm_252)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-253",
+    "category": "configs",
+    "prompt": "set bind=0.0.0.0 in /var/lib/mylin/con_253.conf",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "printf 'bind=false\\n' > /var/lib/mylin/con_253.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/bind=false/bind=0.0.0.0/' /var/lib/mylin/con_253.conf"
+    ],
+    "check_command": "grep -q 'bind=0.0.0.0' /var/lib/mylin/con_253.conf"
+  },
+  {
+    "id": "gen-por-254",
+    "category": "ports",
+    "prompt": "set retries=9090 in /var/lib/mylin/por_254.conf",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "printf 'retries=127.0.0.1\\n' > /var/lib/mylin/por_254.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/retries=127.0.0.1/retries=9090/' /var/lib/mylin/por_254.conf"
+    ],
+    "check_command": "grep -q 'retries=9090' /var/lib/mylin/por_254.conf"
+  },
+  {
+    "id": "gen-ser-255",
+    "category": "services",
+    "prompt": "start the stopped service /var/lib/mylin/daemon_255.sh",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /var/lib/mylin/daemon_255.sh",
+      "chmod 644 /var/lib/mylin/daemon_255.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /var/lib/mylin/daemon_255.sh",
+      "sh /var/lib/mylin/daemon_255.sh & echo $! > /tmp/daemon_255.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_255.pid && kill -0 $(cat /tmp/daemon_255.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-256",
+    "category": "packages",
+    "prompt": "restore missing install marker /var/lib/mylin/.installed_256",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "rm -f /var/lib/mylin/.installed_256"
+    ],
+    "fix_commands": [
+      "touch /var/lib/mylin/.installed_256"
+    ],
+    "check_command": "test -e /var/lib/mylin/.installed_256"
+  },
+  {
+    "id": "gen-dis-257",
+    "category": "disk",
+    "prompt": "free disk space by deleting /var/lib/mylin/bigfile_257.bin",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "dd if=/dev/zero of=/var/lib/mylin/bigfile_257.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /var/lib/mylin/bigfile_257.bin"
+    ],
+    "check_command": "! test -e /var/lib/mylin/bigfile_257.bin"
+  },
+  {
+    "id": "gen-per-258",
+    "category": "permissions",
+    "prompt": "fix permissions on /opt/svc/perm_258",
+    "setup": [
+      "mkdir -p /opt/svc/perm_258",
+      "chmod 600 /opt/svc/perm_258"
+    ],
+    "fix_commands": [
+      "chmod 755 /opt/svc/perm_258"
+    ],
+    "check_command": "[ \"$(stat -c %a /opt/svc/perm_258)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-259",
+    "category": "configs",
+    "prompt": "set listen=9090 in /opt/svc/con_259.conf",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "printf 'listen=3\\n' > /opt/svc/con_259.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/listen=3/listen=9090/' /opt/svc/con_259.conf"
+    ],
+    "check_command": "grep -q 'listen=9090' /opt/svc/con_259.conf"
+  },
+  {
+    "id": "gen-por-260",
+    "category": "ports",
+    "prompt": "set bind=0.0.0.0 in /opt/svc/por_260.conf",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "printf 'bind=3\\n' > /opt/svc/por_260.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/bind=3/bind=0.0.0.0/' /opt/svc/por_260.conf"
+    ],
+    "check_command": "grep -q 'bind=0.0.0.0' /opt/svc/por_260.conf"
+  },
+  {
+    "id": "gen-ser-261",
+    "category": "services",
+    "prompt": "start the stopped service /opt/svc/daemon_261.sh",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /opt/svc/daemon_261.sh",
+      "chmod 644 /opt/svc/daemon_261.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /opt/svc/daemon_261.sh",
+      "sh /opt/svc/daemon_261.sh & echo $! > /tmp/daemon_261.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_261.pid && kill -0 $(cat /tmp/daemon_261.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-262",
+    "category": "packages",
+    "prompt": "restore missing install marker /opt/svc/.installed_262",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "rm -f /opt/svc/.installed_262"
+    ],
+    "fix_commands": [
+      "touch /opt/svc/.installed_262"
+    ],
+    "check_command": "test -e /opt/svc/.installed_262"
+  },
+  {
+    "id": "gen-dis-263",
+    "category": "disk",
+    "prompt": "free disk space by deleting /opt/svc/bigfile_263.bin",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "dd if=/dev/zero of=/opt/svc/bigfile_263.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /opt/svc/bigfile_263.bin"
+    ],
+    "check_command": "! test -e /opt/svc/bigfile_263.bin"
+  },
+  {
+    "id": "gen-per-264",
+    "category": "permissions",
+    "prompt": "fix permissions on /data/app/perm_264",
+    "setup": [
+      "mkdir -p /data/app/perm_264",
+      "chmod 750 /data/app/perm_264"
+    ],
+    "fix_commands": [
+      "chmod 755 /data/app/perm_264"
+    ],
+    "check_command": "[ \"$(stat -c %a /data/app/perm_264)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-265",
+    "category": "configs",
+    "prompt": "set debug=30 in /data/app/con_265.conf",
+    "setup": [
+      "mkdir -p /data/app",
+      "printf 'debug=false\\n' > /data/app/con_265.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/debug=false/debug=30/' /data/app/con_265.conf"
+    ],
+    "check_command": "grep -q 'debug=30' /data/app/con_265.conf"
+  },
+  {
+    "id": "gen-por-266",
+    "category": "ports",
+    "prompt": "set listen=4 in /data/app/por_266.conf",
+    "setup": [
+      "mkdir -p /data/app",
+      "printf 'listen=false\\n' > /data/app/por_266.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/listen=false/listen=4/' /data/app/por_266.conf"
+    ],
+    "check_command": "grep -q 'listen=4' /data/app/por_266.conf"
+  },
+  {
+    "id": "gen-ser-267",
+    "category": "services",
+    "prompt": "start the stopped service /data/app/daemon_267.sh",
+    "setup": [
+      "mkdir -p /data/app",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /data/app/daemon_267.sh",
+      "chmod 644 /data/app/daemon_267.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /data/app/daemon_267.sh",
+      "sh /data/app/daemon_267.sh & echo $! > /tmp/daemon_267.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_267.pid && kill -0 $(cat /tmp/daemon_267.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-268",
+    "category": "packages",
+    "prompt": "restore missing install marker /data/app/.installed_268",
+    "setup": [
+      "mkdir -p /data/app",
+      "rm -f /data/app/.installed_268"
+    ],
+    "fix_commands": [
+      "touch /data/app/.installed_268"
+    ],
+    "check_command": "test -e /data/app/.installed_268"
+  },
+  {
+    "id": "gen-dis-269",
+    "category": "disk",
+    "prompt": "free disk space by deleting /data/app/bigfile_269.bin",
+    "setup": [
+      "mkdir -p /data/app",
+      "dd if=/dev/zero of=/data/app/bigfile_269.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /data/app/bigfile_269.bin"
+    ],
+    "check_command": "! test -e /data/app/bigfile_269.bin"
+  },
+  {
+    "id": "gen-per-270",
+    "category": "permissions",
+    "prompt": "fix permissions on /srv/node/perm_270",
+    "setup": [
+      "mkdir -p /srv/node/perm_270",
+      "chmod 711 /srv/node/perm_270"
+    ],
+    "fix_commands": [
+      "chmod 755 /srv/node/perm_270"
+    ],
+    "check_command": "[ \"$(stat -c %a /srv/node/perm_270)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-271",
+    "category": "configs",
+    "prompt": "set mode=8080 in /srv/node/con_271.conf",
+    "setup": [
+      "mkdir -p /srv/node",
+      "printf 'mode=1\\n' > /srv/node/con_271.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/mode=1/mode=8080/' /srv/node/con_271.conf"
+    ],
+    "check_command": "grep -q 'mode=8080' /srv/node/con_271.conf"
+  },
+  {
+    "id": "gen-por-272",
+    "category": "ports",
+    "prompt": "set debug=0.0.0.0 in /srv/node/por_272.conf",
+    "setup": [
+      "mkdir -p /srv/node",
+      "printf 'debug=1\\n' > /srv/node/por_272.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/debug=1/debug=0.0.0.0/' /srv/node/por_272.conf"
+    ],
+    "check_command": "grep -q 'debug=0.0.0.0' /srv/node/por_272.conf"
+  },
+  {
+    "id": "gen-ser-273",
+    "category": "services",
+    "prompt": "start the stopped service /srv/node/daemon_273.sh",
+    "setup": [
+      "mkdir -p /srv/node",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /srv/node/daemon_273.sh",
+      "chmod 644 /srv/node/daemon_273.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /srv/node/daemon_273.sh",
+      "sh /srv/node/daemon_273.sh & echo $! > /tmp/daemon_273.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_273.pid && kill -0 $(cat /tmp/daemon_273.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-274",
+    "category": "packages",
+    "prompt": "restore missing install marker /srv/node/.installed_274",
+    "setup": [
+      "mkdir -p /srv/node",
+      "rm -f /srv/node/.installed_274"
+    ],
+    "fix_commands": [
+      "touch /srv/node/.installed_274"
+    ],
+    "check_command": "test -e /srv/node/.installed_274"
+  },
+  {
+    "id": "gen-dis-275",
+    "category": "disk",
+    "prompt": "free disk space by deleting /srv/node/bigfile_275.bin",
+    "setup": [
+      "mkdir -p /srv/node",
+      "dd if=/dev/zero of=/srv/node/bigfile_275.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /srv/node/bigfile_275.bin"
+    ],
+    "check_command": "! test -e /srv/node/bigfile_275.bin"
+  },
+  {
+    "id": "gen-per-276",
+    "category": "permissions",
+    "prompt": "fix permissions on /home/deploy/perm_276",
+    "setup": [
+      "mkdir -p /home/deploy/perm_276",
+      "chmod 700 /home/deploy/perm_276"
+    ],
+    "fix_commands": [
+      "chmod 755 /home/deploy/perm_276"
+    ],
+    "check_command": "[ \"$(stat -c %a /home/deploy/perm_276)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-277",
+    "category": "configs",
+    "prompt": "set timeout=prod in /home/deploy/con_277.conf",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "printf 'timeout=1\\n' > /home/deploy/con_277.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/timeout=1/timeout=prod/' /home/deploy/con_277.conf"
+    ],
+    "check_command": "grep -q 'timeout=prod' /home/deploy/con_277.conf"
+  },
+  {
+    "id": "gen-por-278",
+    "category": "ports",
+    "prompt": "set mode=8080 in /home/deploy/por_278.conf",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "printf 'mode=127.0.0.1\\n' > /home/deploy/por_278.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/mode=127.0.0.1/mode=8080/' /home/deploy/por_278.conf"
+    ],
+    "check_command": "grep -q 'mode=8080' /home/deploy/por_278.conf"
+  },
+  {
+    "id": "gen-ser-279",
+    "category": "services",
+    "prompt": "start the stopped service /home/deploy/daemon_279.sh",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /home/deploy/daemon_279.sh",
+      "chmod 644 /home/deploy/daemon_279.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /home/deploy/daemon_279.sh",
+      "sh /home/deploy/daemon_279.sh & echo $! > /tmp/daemon_279.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_279.pid && kill -0 $(cat /tmp/daemon_279.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-280",
+    "category": "packages",
+    "prompt": "restore missing install marker /home/deploy/.installed_280",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "rm -f /home/deploy/.installed_280"
+    ],
+    "fix_commands": [
+      "touch /home/deploy/.installed_280"
+    ],
+    "check_command": "test -e /home/deploy/.installed_280"
+  },
+  {
+    "id": "gen-dis-281",
+    "category": "disk",
+    "prompt": "free disk space by deleting /home/deploy/bigfile_281.bin",
+    "setup": [
+      "mkdir -p /home/deploy",
+      "dd if=/dev/zero of=/home/deploy/bigfile_281.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /home/deploy/bigfile_281.bin"
+    ],
+    "check_command": "! test -e /home/deploy/bigfile_281.bin"
+  },
+  {
+    "id": "gen-per-282",
+    "category": "permissions",
+    "prompt": "fix permissions on /tmp/work/perm_282",
+    "setup": [
+      "mkdir -p /tmp/work/perm_282",
+      "chmod 700 /tmp/work/perm_282"
+    ],
+    "fix_commands": [
+      "chmod 755 /tmp/work/perm_282"
+    ],
+    "check_command": "[ \"$(stat -c %a /tmp/work/perm_282)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-283",
+    "category": "configs",
+    "prompt": "set workers=30 in /tmp/work/con_283.conf",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "printf 'workers=127.0.0.1\\n' > /tmp/work/con_283.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/workers=127.0.0.1/workers=30/' /tmp/work/con_283.conf"
+    ],
+    "check_command": "grep -q 'workers=30' /tmp/work/con_283.conf"
+  },
+  {
+    "id": "gen-por-284",
+    "category": "ports",
+    "prompt": "set timeout=0.0.0.0 in /tmp/work/por_284.conf",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "printf 'timeout=80\\n' > /tmp/work/por_284.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/timeout=80/timeout=0.0.0.0/' /tmp/work/por_284.conf"
+    ],
+    "check_command": "grep -q 'timeout=0.0.0.0' /tmp/work/por_284.conf"
+  },
+  {
+    "id": "gen-ser-285",
+    "category": "services",
+    "prompt": "start the stopped service /tmp/work/daemon_285.sh",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /tmp/work/daemon_285.sh",
+      "chmod 644 /tmp/work/daemon_285.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /tmp/work/daemon_285.sh",
+      "sh /tmp/work/daemon_285.sh & echo $! > /tmp/daemon_285.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_285.pid && kill -0 $(cat /tmp/daemon_285.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-286",
+    "category": "packages",
+    "prompt": "restore missing install marker /tmp/work/.installed_286",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "rm -f /tmp/work/.installed_286"
+    ],
+    "fix_commands": [
+      "touch /tmp/work/.installed_286"
+    ],
+    "check_command": "test -e /tmp/work/.installed_286"
+  },
+  {
+    "id": "gen-dis-287",
+    "category": "disk",
+    "prompt": "free disk space by deleting /tmp/work/bigfile_287.bin",
+    "setup": [
+      "mkdir -p /tmp/work",
+      "dd if=/dev/zero of=/tmp/work/bigfile_287.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /tmp/work/bigfile_287.bin"
+    ],
+    "check_command": "! test -e /tmp/work/bigfile_287.bin"
+  },
+  {
+    "id": "gen-per-288",
+    "category": "permissions",
+    "prompt": "fix permissions on /var/lib/mylin/perm_288",
+    "setup": [
+      "mkdir -p /var/lib/mylin/perm_288",
+      "chmod 700 /var/lib/mylin/perm_288"
+    ],
+    "fix_commands": [
+      "chmod 755 /var/lib/mylin/perm_288"
+    ],
+    "check_command": "[ \"$(stat -c %a /var/lib/mylin/perm_288)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-289",
+    "category": "configs",
+    "prompt": "set retries=9090 in /var/lib/mylin/con_289.conf",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "printf 'retries=3\\n' > /var/lib/mylin/con_289.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/retries=3/retries=9090/' /var/lib/mylin/con_289.conf"
+    ],
+    "check_command": "grep -q 'retries=9090' /var/lib/mylin/con_289.conf"
+  },
+  {
+    "id": "gen-por-290",
+    "category": "ports",
+    "prompt": "set workers=4 in /var/lib/mylin/por_290.conf",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "printf 'workers=127.0.0.1\\n' > /var/lib/mylin/por_290.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/workers=127.0.0.1/workers=4/' /var/lib/mylin/por_290.conf"
+    ],
+    "check_command": "grep -q 'workers=4' /var/lib/mylin/por_290.conf"
+  },
+  {
+    "id": "gen-ser-291",
+    "category": "services",
+    "prompt": "start the stopped service /var/lib/mylin/daemon_291.sh",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /var/lib/mylin/daemon_291.sh",
+      "chmod 644 /var/lib/mylin/daemon_291.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /var/lib/mylin/daemon_291.sh",
+      "sh /var/lib/mylin/daemon_291.sh & echo $! > /tmp/daemon_291.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_291.pid && kill -0 $(cat /tmp/daemon_291.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-292",
+    "category": "packages",
+    "prompt": "restore missing install marker /var/lib/mylin/.installed_292",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "rm -f /var/lib/mylin/.installed_292"
+    ],
+    "fix_commands": [
+      "touch /var/lib/mylin/.installed_292"
+    ],
+    "check_command": "test -e /var/lib/mylin/.installed_292"
+  },
+  {
+    "id": "gen-dis-293",
+    "category": "disk",
+    "prompt": "free disk space by deleting /var/lib/mylin/bigfile_293.bin",
+    "setup": [
+      "mkdir -p /var/lib/mylin",
+      "dd if=/dev/zero of=/var/lib/mylin/bigfile_293.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /var/lib/mylin/bigfile_293.bin"
+    ],
+    "check_command": "! test -e /var/lib/mylin/bigfile_293.bin"
+  },
+  {
+    "id": "gen-per-294",
+    "category": "permissions",
+    "prompt": "fix permissions on /opt/svc/perm_294",
+    "setup": [
+      "mkdir -p /opt/svc/perm_294",
+      "chmod 711 /opt/svc/perm_294"
+    ],
+    "fix_commands": [
+      "chmod 755 /opt/svc/perm_294"
+    ],
+    "check_command": "[ \"$(stat -c %a /opt/svc/perm_294)\" = 755 ]"
+  },
+  {
+    "id": "gen-con-295",
+    "category": "configs",
+    "prompt": "set bind=9090 in /opt/svc/con_295.conf",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "printf 'bind=1\\n' > /opt/svc/con_295.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/bind=1/bind=9090/' /opt/svc/con_295.conf"
+    ],
+    "check_command": "grep -q 'bind=9090' /opt/svc/con_295.conf"
+  },
+  {
+    "id": "gen-por-296",
+    "category": "ports",
+    "prompt": "set retries=true in /opt/svc/por_296.conf",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "printf 'retries=80\\n' > /opt/svc/por_296.conf"
+    ],
+    "fix_commands": [
+      "sed -i 's/retries=80/retries=true/' /opt/svc/por_296.conf"
+    ],
+    "check_command": "grep -q 'retries=true' /opt/svc/por_296.conf"
+  },
+  {
+    "id": "gen-ser-297",
+    "category": "services",
+    "prompt": "start the stopped service /opt/svc/daemon_297.sh",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "printf '#!/bin/sh\\nwhile true; do sleep 1; done\\n' > /opt/svc/daemon_297.sh",
+      "chmod 644 /opt/svc/daemon_297.sh"
+    ],
+    "fix_commands": [
+      "chmod 755 /opt/svc/daemon_297.sh",
+      "sh /opt/svc/daemon_297.sh & echo $! > /tmp/daemon_297.pid"
+    ],
+    "check_command": "test -s /tmp/daemon_297.pid && kill -0 $(cat /tmp/daemon_297.pid) 2>/dev/null"
+  },
+  {
+    "id": "gen-pac-298",
+    "category": "packages",
+    "prompt": "restore missing install marker /opt/svc/.installed_298",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "rm -f /opt/svc/.installed_298"
+    ],
+    "fix_commands": [
+      "touch /opt/svc/.installed_298"
+    ],
+    "check_command": "test -e /opt/svc/.installed_298"
+  },
+  {
+    "id": "gen-dis-299",
+    "category": "disk",
+    "prompt": "free disk space by deleting /opt/svc/bigfile_299.bin",
+    "setup": [
+      "mkdir -p /opt/svc",
+      "dd if=/dev/zero of=/opt/svc/bigfile_299.bin bs=1K count=48 2>/dev/null"
+    ],
+    "fix_commands": [
+      "rm -f /opt/svc/bigfile_299.bin"
+    ],
+    "check_command": "! test -e /opt/svc/bigfile_299.bin"
   }
 ]
